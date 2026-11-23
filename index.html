@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saverio Moretti — sviluppatore e-commerce, integrazioni e automazione</title>
+<meta name="description" content="Costruisco gli strumenti che mancano a un e-commerce, poi li collaudo. Moduli PrestaShop, integrazioni API, automazione.">
+<link rel="canonical" href="https://saverio-moretti-dev.github.io/">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Saverio Moretti">
+<meta property="og:url" content="https://saverio-moretti-dev.github.io/">
+<meta property="og:title" content="Saverio Moretti — sviluppatore e-commerce, integrazioni e automazione">
+<meta property="og:description" content="Costruisco gli strumenti che mancano a un e-commerce, poi li collaudo. Moduli PrestaShop, integrazioni API, automazione.">
+<meta property="og:image" content="https://saverio-moretti-dev.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saverio Moretti: costruisco con l'AI gli strumenti che mancano a un e-commerce. Poi li collaudo.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Saverio Moretti","jobTitle":"Sviluppatore e-commerce, integrazioni API e automazione","url":"https://saverio-moretti-dev.github.io/","email":"mailto:saveriomoretti94@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Arezzo","addressCountry":"IT"},"knowsAbout":["PrestaShop","PHP","Python","Amazon SP-API","Automazione"],"sameAs":["https://github.com/saverio-moretti-dev"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Banco scuro come le interfacce dei plugin: palco grande + selettore; interruttore In breve / Tecnico */
+:root{
+  --bg:#101215;--pan:#171a1e;--pan2:#1d2126;--ink:#e8ebee;--mute:#8f97a1;--line:#272c32;--acc:#62c7bf;--acc-dim:rgba(98,199,191,.10);
+  --f-disp:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --w:1180px;color-scheme:dark
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-disp)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.in{max-width:var(--w);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.mute{color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--acc);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:10px}
+[id]{scroll-margin-top:76px}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:rgba(16,18,21,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:6px}
+.top .name{font-weight:700;text-decoration:none;white-space:nowrap;padding-block:12px}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute);padding-block:12px}.top nav a:hover{color:var(--ink)}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font:500 13px var(--f-disp);min-width:200px}
+.sw button{all:unset;cursor:pointer;text-align:center;padding:0 12px;min-height:40px;display:grid;place-items:center;border-radius:999px;position:relative;z-index:1;color:var(--mute);transition:color .25s}
+/* indice sezioni sul telefono: sotto la barra, scorre via con la pagina */
+.mnav{display:none}
+@media (max-width:760px){.mnav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);font-size:14px}.mnav a{flex:none;color:var(--mute);text-decoration:none;padding:12px 10px;min-height:44px;box-sizing:border-box}.mnav a:first-child{padding-left:0}}
+.sw button[aria-pressed="true"]{color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--acc)}
+.sw .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--acc);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.tech .sw .knob{transform:translateX(100%)}
+@media (max-width:760px){.top nav{display:none}.sw{min-width:0}}
+
+/* livelli di lettura */
+.t-only{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.t-only>div{overflow:hidden;min-width:0}
+.tech .t-only{grid-template-rows:1fr}
+
+/* apertura */
+.hero{padding-block:clamp(40px,7vw,88px) clamp(24px,4vw,40px)}
+.hero h1{font:800 clamp(36px,4.4vw,58px)/1.0 var(--f-disp);letter-spacing:-.035em;margin:0 0 18px;max-width:20ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin:0;max-width:60ch;color:var(--mute);font-size:18px}
+.hero .links{margin-top:24px}
+
+/* selettore + palco */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px;transition:border-color .2s,background .2s}
+.tabs button b{font-weight:600;font-size:15px;line-height:1.25}
+.tabs button small{font:12px var(--f-mono);color:var(--mute)}
+.tabs button[aria-selected="true"]{border-color:var(--acc);background:var(--acc-dim)}
+.tabs button:hover{border-color:#3a4148}
+@media (max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.case>*{min-width:0}
+.case{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(22px,3vw,34px)}
+@media (max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+.case h3{font:700 clamp(24px,2.8vw,34px)/1.1 var(--f-disp);letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.case .lead{margin:0 0 18px;font-size:17px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px}
+/* subgrid: la colonna dei numeri è la stessa per tutte le righe */
+.facts li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
+.facts b{font:500 15px var(--f-mono);color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcc{display:grid;gap:14px;padding-top:22px}
+.pcc h4{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
+.pcc p{margin:0;font-size:15px;max-width:58ch}
+.when{font:12px var(--f-mono);color:var(--mute);margin:0 0 8px}
+/* nel sorgente il titolo viene prima della data (lettura a testo), a schermo la data sta sopra */
+.case>div:has(>.when){display:flex;flex-direction:column}.case>div>.when{order:-1}
+
+.stage{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,22px);min-width:0;position:relative}
+.stage .cap{font:12px var(--f-mono);color:var(--mute);margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stage .cap a{display:inline-block;padding-block:14px;margin-block:-14px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;font:13px var(--f-mono);color:var(--ink)}
+.badge{flex:none;text-align:right;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.badge b{display:block;font:800 30px/1 var(--f-disp);color:var(--acc);letter-spacing:-.02em}
+.badge span{font:11px var(--f-mono);color:var(--mute)}
+svg text{font-family:var(--f-mono)}
+
+/* codice */
+pre.code{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0;margin:0;overflow-x:auto;font:12.5px/1.6 var(--f-mono);color:#c9d1d9;background:var(--pan2);border-radius:8px;padding:16px 18px}
+pre.code .c{color:#838d98}
+pre.code .k{color:var(--acc)}pre.code .s{color:#e6c07b}
+.notes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.notes li span{font:500 12px var(--f-mono);color:var(--acc)}
+
+/* numeri */
+.nums{border-block:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.nums .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:clamp(24px,3vw,36px)}
+.nums b{display:block;font:800 clamp(30px,3.6vw,44px)/1 var(--f-disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--mute)}
+@media (max-width:760px){.nums .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+section.blk{padding-block:clamp(48px,7vw,96px)}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font:800 clamp(28px,4vw,46px)/1.04 var(--f-disp);letter-spacing:-.03em;margin:0 0 14px;max-width:22ch;text-wrap:balance}
+.intro{color:var(--mute);max-width:62ch;margin:0 0 clamp(24px,4vw,40px);font-size:17px}
+
+/* metodo: sequenza vera */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:44px 12px 0;position:relative;text-align:center}
+.steps li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--acc);display:grid;place-items:center;font:500 12px/1 var(--f-mono);color:var(--acc);z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;background:var(--line)}
+.steps b{display:block;margin:0 0 4px}
+.steps p{margin:0 auto;font-size:14px;color:var(--mute);max-width:24ch}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:24px}.steps li{text-align:left;padding:2px 0 0 46px}.steps li::before{left:0;transform:none}.steps li:not(:last-child)::after{top:28px;left:13px;width:2px;height:calc(100% + 24px - 28px)}.steps p{margin:0;max-width:none}}
+table.mat{width:100%;border-collapse:collapse;font-size:14px;margin-top:28px}
+table.mat th,table.mat td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.mat th{font:500 12px var(--f-mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tw{overflow-x:auto}
+
+/* officina */
+.off{background:var(--pan);border-top:1px solid var(--line)}
+.gal .shot{position:relative;border-radius:8px;overflow:hidden;background:#000;touch-action:pan-y}
+.gal.phone .shot{background:transparent;display:grid;place-items:center}
+.gal.phone .shot img{max-height:min(560px,70vh);width:auto;border-radius:16px;border:1px solid var(--line)}
+.gal .nav{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(16,18,21,.78);border:1px solid #3a4148;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.gal .nav:hover{border-color:var(--acc)}
+.gal .nav:focus-visible{outline:2px solid var(--acc)}
+.gal .nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
+.gal .prev{left:10px}.gal .next{right:10px}
+.deck .shot{background:var(--pan2);min-height:340px;display:grid}
+.deck .slide{grid-area:1/1;padding:28px 64px;display:grid;align-content:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .35s}
+.deck .slide.cur{opacity:1;visibility:visible}
+.deck .slide h4{font:700 24px/1.15 var(--f-disp);margin:0}
+.deck .slide p{margin:0;font-size:15px;max-width:52ch}
+.deck .slide .eyebrow{margin:0}
+.deck .slide>*{min-width:0}
+.flow{display:flex;align-items:center;gap:8px;margin-top:8px;font:12px var(--f-mono)}
+.flow span{flex:0 1 auto;min-width:0;text-align:center;border:1px solid #3a4148;border-radius:6px;padding:5px 9px;color:var(--ink)}
+.flow i{flex:none;width:14px;height:1.5px;background:var(--acc)}
+/* la catena non va mai a capo: se la scheda è stretta diventa una colonna */
+.deck .slide{container-type:inline-size}
+@container (max-width:600px){.flow{flex-direction:column;align-items:flex-start;gap:4px}.flow i{width:2px;height:10px;margin-left:16px}}
+@media (max-width:560px){.deck .slide{padding:24px 56px 24px 20px}.deck .prev{display:none}}
+.dots{display:flex;gap:2px;margin-block:-10px}
+/* area di tocco 30×24, barretta visibile 26×5 */
+.dots button{all:unset;cursor:pointer;width:30px;height:24px;display:grid;place-items:center}
+.dots button::before{content:"";width:26px;height:5px;border-radius:3px;background:var(--line)}
+.dots button[aria-current="true"]::before{background:var(--acc)}
+.dots button:focus-visible{outline:2px solid var(--acc);outline-offset:0}
+.what{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14.5px;margin:0}
+.what b{color:var(--acc);font-weight:600}
+.demo{display:block;width:100%;max-width:640px;aspect-ratio:1;margin:0 auto;border-radius:8px;background:#000}
+.case.wide{grid-template-columns:minmax(0,1fr)}
+.wide-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media (max-width:860px){.wide-top{grid-template-columns:minmax(0,1fr)}}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--bg);font-weight:600;padding:10px 18px;border-radius:999px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* contatti */
+.contact h2{max-width:none}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:24px 0 0;font-size:15px}
+.contact dt{font:12px/1.9 var(--f-mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.contact dd{margin:0}
+footer{border-top:1px solid var(--line);font:12px var(--f-mono);color:var(--mute)}
+footer .in{padding-block:26px;display:grid;gap:6px}
+footer p{margin:0}
+@media (max-width:760px){.desk-only{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<noscript><style>[role=tabpanel][hidden]{display:grid!important}.tabs,.sw,.gal .nav{display:none}.t-only{grid-template-rows:1fr}.deck .slide:first-child{opacity:1;visibility:visible}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="top">
+  <div class="in">
+    <a class="name" href="#">Saverio Moretti</a>
+    <nav aria-label="Sezioni"><a href="#lavoro">Lavoro</a><a href="#metodo">Metodo</a><a href="#officina">Officina</a><a href="#contatti">Contatti</a></nav>
+    <div class="sw" role="group" aria-label="Livello di dettaglio"><span class="knob"></span><button type="button" aria-pressed="true" data-m="0">In breve</button><button type="button" aria-pressed="false" data-m="1">Tecnico</button></div>
+  </div>
+</header>
+<nav class="mnav in" aria-label="Sezioni"><a href="#lavoro">Lavoro</a><a href="#metodo">Metodo</a><a href="#officina">Officina</a><a href="#contatti">Contatti</a></nav>
+
+<main id="main">
+<div class="in hero">
+  <h1>Costruisco con l'AI gli strumenti che mancano a un e‑commerce. <em>Poi li collaudo.</em></h1>
+  <p>Ho lavorato in aziende costruendo moduli per il back office PrestaShop, integrazioni API e automazioni per l'e‑commerce. Vivo ad Arezzo e lavoro anche da remoto.</p>
+  <div class="links"><a class="btn" href="mailto:saveriomoretti94@gmail.com">Scrivimi una email</a><a class="btn ghost" href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn ↗</a></div>
+</div>
+
+<!-- LAVORO: la prima vista. Niente schermate né dati aziendali: tecnica, schemi disegnati. -->
+<section id="lavoro" class="in" aria-labelledby="h-lavoro">
+  <h2 class="vh" id="h-lavoro">Lavoro</h2>
+  <div class="tabs" role="tablist" aria-label="Casi di lavoro">
+    <button role="tab" id="t-import" aria-controls="c-import" aria-selected="true"><b>Import CSV annullabile</b><span class="vh">: </span><small>identico al nativo</small><span class="vh">.</span></button>
+    <button role="tab" id="t-amazon" aria-controls="c-amazon" aria-selected="false"><b>Amazon SP‑API</b><span class="vh">: </span><small>offerte dal back office</small><span class="vh">.</span></button>
+    <button role="tab" id="t-gest" aria-controls="c-gest" aria-selected="false"><b>Gestionale senza API</b><span class="vh">: </span><small>ponte in Python</small><span class="vh">.</span></button>
+    <button role="tab" id="t-misure" aria-controls="c-misure" aria-selected="false"><b>Misure sul traffico</b><span class="vh">: </span><small>prima di spendere</small><span class="vh">.</span></button>
+  </div>
+
+  <article class="case" id="c-import" role="tabpanel" aria-labelledby="t-import">
+    <div>
+      <h3>Import CSV che si può riportare indietro</h3>
+      <p class="lead">L'import nativo di PrestaShop non si annulla e, se si ferma a metà, lascia dati orfani. Il mio salva il prima di ogni prodotto e torna indietro con un clic.</p>
+      <ul class="facts"><li><b>1:1</b><span>stesso file, stesso risultato del nativo, campo per campo</span></li><li><b>annulla</b><span>annullabili anche modifiche di massa e cancellazioni</span></li><li><b>prima</b><span>stato completo del prodotto salvato prima di toccarlo</span></li></ul>
+      <div class="t-only"><div><div class="pcc">
+        <div><h4>Prima</h4><p>Se il server va in timeout l'import si ferma a metà, lascia dati orfani e non dice cosa è fallito.</p></div>
+        <div><h4>Costruito</h4><p>Ogni riga in transazione, lavoro in cron a passo controllato, stato completo del prodotto salvato prima di toccarlo. L'anteprima mostra la pagina vera del prodotto, scritta e poi annullata.</p></div>
+        <div><h4>Collaudo</h4><p>Stesso file importato con il nativo e con il mio, su una copia del sito: risultati identici campo per campo. Due errori JavaScript erano sfuggiti ai test: da allora provo l'interfaccia anche nel browser.</p></div>
+      </div></div></div>
+    </div>
+    <div class="stage">
+      <pre class="code" aria-label="Estratto di codice PHP"><span class="c">// Importer.php · estratto semplificato</span>
+<span class="k">public function</span> apply(Plan $plan, <span class="k">string</span> $fileName): <span class="k">int</span>
+{
+    $this->catalog->begin();
+    <span class="k">try</span> {
+        $batchId = $this->catalog->createBatch($fileName, count(...));
+        <span class="k">foreach</span> ($plan->changes <span class="k">as</span> $change) {
+            $current = $this->catalog->currentValues($change->productId);
+            <span class="k">if</span> ($current === <span class="k">null</span> || !$this->same(...)) {
+                <span class="k">throw new</span> StalePlanException($change);   <span class="c">// ①</span>
+            }
+            $this->catalog->saveSnapshot($batchId, $change); <span class="c">// ②</span>
+            $this->write($change->productId, $change->field, $change->after);
+        }
+        $this->catalog->commit();
+    } <span class="k">catch</span> (\Throwable $e) {
+        $this->catalog->rollback();                      <span class="c">// ③</span>
+        <span class="k">throw</span> $e;
+    }
+    <span class="k">return</span> $batchId;
+}</pre>
+      <ul class="notes">
+        <li><span>①</span>Se qualcuno ha cambiato il prodotto dopo l'anteprima, si ferma.</li>
+        <li><span>②</span>Salva il valore vecchio: è ciò che permette di tornare indietro.</li>
+        <li><span>③</span>Se qualcosa va storto si annulla tutto il blocco: niente dati a metà.</li>
+      </ul>
+      <div class="cap"><span>Estratto della mia riscrittura personale, provata su PrestaShop 8.1.7.</span></div>
+    </div>
+  </article>
+
+  <article class="case" id="c-amazon" role="tabpanel" aria-labelledby="t-amazon" hidden>
+    <div>
+      <h3>Offerte Amazon gestite dal back office, con SP‑API</h3>
+      <p class="lead">Prezzi, quantità, titoli e chiusure delle offerte si cambiavano a mano su Seller Central, un paese alla volta. Il modulo lo fa da PrestaShop, su tutti insieme.</p>
+      <ul class="facts"><li><b>1</b><span>schermata per leggere e modificare le offerte di tutti i paesi</span></li><li><b>massa</b><span>modifiche singole o di massa, anche da Excel</span></li><li><b>annulla</b><span>annullamento che rimette i valori di prima</span></li></ul>
+      <div class="t-only"><div><div class="pcc">
+        <div><h4>Costruito</h4><p>Ricerca sul catalogo Amazon; uno SKU letto in diretta su tutti i paesi. Modifiche singole o di massa a prezzi, quantità e titoli, anche da Excel.</p></div>
+        <div><h4>Sicurezza</h4><p>Le cancellazioni chiedono sempre un codice di conferma e si ricreano dalla fotografia salvata.</p></div>
+        <div><h4>Collaudo</h4><p>Test automatici su una copia del sito, prima di ogni rilascio.</p></div>
+      </div></div></div>
+    </div>
+    <div class="stage">
+      <div class="stage-head"><span>Senza aprire Seller Central:</span></div>
+      <svg viewBox="0 54 560 306" role="img" aria-label="Dal back office di PrestaShop: cerca il prodotto, legge prezzo e quantità su tutti i paesi, modifica; annulla rimette i valori di prima">
+        <rect x="16" y="66" width="528" height="58" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="95.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="99.0" fill="#62c7bf" font-size="11" text-anchor="middle">1</text>
+        <text x="70" y="91.0" fill="#e8ebee" font-size="13">Cerca il prodotto</text>
+        <text x="70" y="109.0" fill="#8f97a1" font-size="11">per SKU o nel catalogo Amazon</text>
+        <path d="M44 124V146" stroke="#62c7bf" stroke-width="1.5"/>
+        <rect x="16" y="146" width="528" height="60" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="176.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="180.0" fill="#62c7bf" font-size="11" text-anchor="middle">2</text>
+        <text x="70" y="172.0" fill="#e8ebee" font-size="13">Legge prezzo e quantità</text>
+        <text x="70" y="190.0" fill="#8f97a1" font-size="11">in diretta, su tutti i paesi</text>
+        <path d="M44 206V228" stroke="#62c7bf" stroke-width="1.5"/>
+        <rect x="16" y="228" width="528" height="58" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="257.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="261.0" fill="#62c7bf" font-size="11" text-anchor="middle">3</text>
+        <text x="70" y="253.0" fill="#e8ebee" font-size="13">Modifica prezzi, quantità, titoli</text>
+        <text x="70" y="271.0" fill="#8f97a1" font-size="11">uno alla volta o in massa, anche da Excel</text>
+        <text x="16" y="320" fill="#8f97a1" font-size="11">Ogni modifica si può annullare: tornano i valori salvati prima.</text>
+        <text x="16" y="344" fill="#8f97a1" font-size="11">Per chiudere un'offerta serve sempre un codice di conferma.</text>
+      </svg>
+    </div>
+  </article>
+
+  <article class="case" id="c-gest" role="tabpanel" aria-labelledby="t-gest" hidden>
+    <div>
+      <h3>Un gestionale senza API, collegato al sito</h3>
+      <p class="lead">Il gestionale non ha API: gli import di massa si facevano solo da Excel, con nessun altro collegato, e fallivano per un solo dato fuori formato. Ora si lavora anche con i colleghi collegati.</p>
+      <ul class="facts"><li><b>ogni ora</b><span>sincronizzazione del ponte col gestionale</span></li><li><b>blocco</b><span>lo stesso che mette il gestionale quando un collega apre un articolo</span></li><li><b>annulla</b><span>ripristino della versione precedente sugli stessi prodotti</span></li></ul>
+      <div class="t-only"><div><div class="pcc">
+        <div><h4>Costruito</h4><p>Import e modifiche di massa anche con i colleghi collegati. La mappatura delle colonne impara gli abbinamenti e si salva come modello; l'anteprima simula il risultato sull'archivio vero.</p></div>
+        <div><h4>Come</h4><p>Il ponte prende sugli articoli lo stesso blocco che mette il gestionale quando un collega li apre. Se due scritture si scontrano, la transazione si rifà da capo.</p></div>
+        <div><h4>Collaudo</h4><p>Prima di scrivere con i colleghi collegati ho studiato su un archivio di prova come reagisce il database con molti utenti insieme.</p></div>
+      </div></div></div>
+    </div>
+    <div class="stage">
+      <div class="stage-head"><span>Colleghi al lavoro nel gestionale</span></div>
+      <svg viewBox="0 44 560 286" role="img" aria-label="Il gestionale senza API e il sito PrestaShop collegati da un ponte in Python che sincronizza ogni ora">
+        <g fill="#8f97a1" font-size="11"><circle cx="24" cy="56" r="6" fill="#3a4148"/><circle cx="42" cy="56" r="6" fill="#3a4148"/><circle cx="60" cy="56" r="6" fill="#3a4148"/><circle cx="78" cy="56" r="6" fill="#3a4148"/></g>
+        <path d="M51 64V110" stroke="#3a4148" stroke-dasharray="3 3" fill="none"/>
+        <rect x="16" y="110" width="150" height="80" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <text x="91" y="146" fill="#e8ebee" font-size="13" text-anchor="middle">Gestionale</text>
+        <text x="91" y="166" fill="#8f97a1" font-size="11" text-anchor="middle">nessuna API</text>
+        <rect x="195" y="110" width="170" height="80" rx="8" fill="rgba(98,199,191,.10)" stroke="#62c7bf"/>
+        <text x="280" y="146" fill="#e8ebee" font-size="13" text-anchor="middle">Ponte in Python</text>
+        <text x="280" y="166" fill="#8f97a1" font-size="11" text-anchor="middle">sincronizza ogni ora</text>
+        <rect x="394" y="110" width="150" height="80" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <text x="469" y="146" fill="#e8ebee" font-size="13" text-anchor="middle">Sito</text>
+        <text x="469" y="166" fill="#8f97a1" font-size="11" text-anchor="middle">PrestaShop</text>
+        <g fill="none" stroke="#62c7bf" stroke-width="1.5"><path d="M166 140H195M195 160H166"/><path d="M365 140H394M394 160H365"/></g>
+        <g fill="#8f97a1" font-size="11"><text x="16" y="250">Il ponte blocca un articolo come fa il gestionale</text><text x="16" y="268">quando lo apre un collega: nessuno lo sovrascrive.</text>
+        <text x="16" y="298">Due scritture sullo stesso articolo? Si annulla</text><text x="16" y="316">e si riprova da capo: nessun dato lasciato a metà.</text></g>
+      </svg>
+    </div>
+  </article>
+
+  <article class="case" id="c-misure" role="tabpanel" aria-labelledby="t-misure" hidden>
+    <div>
+      <h3>Misurare prima di comprare un server più grande</h3>
+      <p class="lead">Il sito era lento nelle ore di punta e l'unica proposta era un server più potente. Prima di spendere ho misurato dove andava davvero il tempo del server.</p>
+      <ul class="facts"><li><b>sensori</b><span>sul sito vero, senza modificarlo</span></li><li><b>bot</b><span>regole provate su log che non avevano mai visto</span></li><li><b>clienti</b><span>mai bloccati: chi ha carrello o ordine passa sempre</span></li></ul>
+      <div class="t-only"><div><div class="pcc">
+        <div><h4>Fatto</h4><p>Alcuni giorni di sensori sul sito di produzione, senza modificarlo: per chi lavorava davvero il server, persone o bot.</p></div>
+        <div><h4>Collaudo</h4><p>Regole contro i bot costruite su una parte dei log e provate su giorni che non avevano mai visto. Gli interventi pronti sono stati provati su una copia del sito.</p></div>
+      </div></div></div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 54 560 306" role="img" aria-label="Tre passi: misurare il sito senza toccarlo, costruire le regole contro i bot su una parte dei log, provarle su log mai visti senza bloccare i clienti">
+        <rect x="16" y="66" width="528" height="58" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="95.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="99.0" fill="#62c7bf" font-size="11" text-anchor="middle">1</text>
+        <text x="70" y="91.0" fill="#e8ebee" font-size="13">Misura</text>
+        <text x="70" y="109.0" fill="#8f97a1" font-size="11">sensori sul sito vero, senza modificarlo</text>
+        <path d="M44 124V146" stroke="#62c7bf" stroke-width="1.5"/>
+        <rect x="16" y="146" width="528" height="60" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="176.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="180.0" fill="#62c7bf" font-size="11" text-anchor="middle">2</text>
+        <text x="70" y="172.0" fill="#e8ebee" font-size="13">Regole contro i bot</text>
+        <text x="70" y="190.0" fill="#8f97a1" font-size="11">costruite su una parte dei log</text>
+        <path d="M44 206V228" stroke="#62c7bf" stroke-width="1.5"/>
+        <rect x="16" y="228" width="528" height="58" rx="8" fill="#1d2126" stroke="#3a4148"/>
+        <circle cx="44" cy="257.0" r="12" fill="none" stroke="#62c7bf" stroke-width="1.5"/><text x="44" y="261.0" fill="#62c7bf" font-size="11" text-anchor="middle">3</text>
+        <text x="70" y="253.0" fill="#e8ebee" font-size="13">Prova su log mai visti</text>
+        <text x="70" y="271.0" fill="#8f97a1" font-size="11">e su una copia del sito, prima di decidere</text>
+        <text x="16" y="320" fill="#8f97a1" font-size="11">Chi ha un carrello o un ordine non viene mai bloccato.</text>
+        <text x="16" y="344" fill="#8f97a1" font-size="11">Prima si misura, poi si decide se serve un server più grande.</text>
+      </svg>
+    </div>
+  </article>
+</section>
+
+<div class="nums" aria-label="In numeri">
+  <div class="in">
+    <div><b>183</b><span>script, app e flussi da febbraio 2025, circa 50 in uso</span></div>
+    <div><b>~20</b><span>moduli PrestaShop 8.1 scritti da me</span></div>
+    <div><b>7</b><span>moduli di terzi corretti, velocizzati e messi in sicurezza</span></div>
+  </div>
+</div>
+
+<section id="metodo" class="in blk">
+  <h2>Progetto io, scrive Claude Code, verifico io.</h2>
+  <p class="intro">Ogni modulo segue gli stessi passi, sempre nello stesso ordine.</p>
+  <ol class="steps">
+    <li><b>Studio</b><p>Il lavoro e i processi, partendo dal catalogo: cosa si fa a mano, dove nascono gli errori.</p></li>
+    <li><b>Progetto</b><p>Logiche e flussi li decido io. Claude Code scrive la maggior parte del codice.</p></li>
+    <li><b>Copia del sito</b><p>Ogni modulo passa da una copia in Docker con dati veri, prima di toccare la produzione.</p></li>
+    <li><b>Collaudo</b><p>Test e confronto con il risultato atteso, campo per campo. Poi l'interfaccia nel browser.</p></li>
+    <li><b>Produzione</b><p>Con backup e ritorno alla versione precedente, sempre pronti.</p></li>
+  </ol>
+  <div class="t-only"><div><div class="tw"><table class="mat">
+    <thead><tr><th>Strumenti</th><th>Dove li uso</th></tr></thead>
+    <tbody>
+      <tr><td>PHP, SQL (MariaDB, MySQL)</td><td>moduli, hook, override, template Smarty; PHP 8.1 e 8.3</td></tr>
+      <tr><td>Python</td><td>ponte verso un gestionale senza API</td></tr>
+      <tr><td>JavaScript, HTML, CSS</td><td>widget nei temi, strumenti in una pagina</td></tr>
+      <tr><td>Docker, Git, cron</td><td>copie del sito, rilasci, lavori programmati</td></tr>
+      <tr><td>Claude Code, Batch API, llama.cpp, Ollama</td><td>scrittura del codice, lavori in blocco, modelli locali</td></tr>
+    </tbody>
+  </table></div></div></div>
+</section>
+
+<!-- OFFICINA: sotto il lavoro. Le immagini sono qui, per chi arriva a guardare. -->
+<section id="officina" class="off blk">
+  <div class="in">
+    <h2>Lo stesso metodo, sui miei problemi.</h2>
+    <p class="intro">Nel tempo libero: musica, casa, strumenti di lavoro. Quando manca qualcosa, lo costruisco.</p>
+
+    <div class="tabs" role="tablist" aria-label="Progetti personali">
+      <button role="tab" id="t-plug" aria-controls="c-plug" aria-selected="true"><b>Plugin audio</b><span class="vh">: </span><small>C++ · in Logic Pro</small><span class="vh">.</span></button>
+      <button role="tab" id="t-multi" aria-controls="c-multi" aria-selected="false"><b>Multimeter</b><span class="vh">: </span><small>prova dal vivo</small><span class="vh">.</span></button>
+      <button role="tab" id="t-guard" aria-controls="c-guard" aria-selected="false"><b>Guardaroba</b><span class="vh">: </span><small>app sul telefono</small><span class="vh">.</span></button>
+      <button role="tab" id="t-agenti" aria-controls="c-agenti" aria-selected="false"><b>Agenti per Claude Code</b><span class="vh">: </span><small>sistema di lavoro</small><span class="vh">.</span></button>
+    </div>
+
+    <article class="case" id="c-plug" role="tabpanel" aria-labelledby="t-plug">
+      <div>
+        <h3>Plugin audio in C++</h3>
+        <p class="lead">Un plugin audio è un effetto che si apre dentro un programma per fare musica (qui Logic Pro) e cambia il suono di una traccia. Li scrivo io, interfaccia compresa.</p>
+        <p class="what" id="plugWhat"></p>
+        <ul class="facts" style="margin-top:18px"><li><b>20</b><span>plugin di utilità completi</span></li><li><b>14</b><span>moduli di dinamica in sviluppo</span></li><li><b>auval</b><span>e Logic Pro per il collaudo</span></li></ul>
+        <div class="t-only"><div><div class="pcc">
+          <div><h4>Come</h4><p>Ho iniziato istruendo Claude con ricerche, codice open source e analisi dei plugin professionali, e ho costruito una base personale di conoscenze, con trascrizioni integrali di manuali di ingegneria del suono.</p></div>
+          <div><h4>Ora</h4><p>Una suite per la dinamica: compressori, gate, limiter, multibanda, de‑reverb, soppressori di risonanze. Misuro il comportamento dei plugin di riferimento e ne unisco le caratteristiche migliori.</p></div>
+        </div></div></div>
+      </div>
+      <div class="stage">
+        <div class="gal" id="galPlug"><div class="shot"><img src="img/plugin-eq.webp" width="1080" height="1080" alt="" loading="lazy"><button type="button" class="nav prev" aria-label="Immagine precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nav next" aria-label="Immagine successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="cap"><span class="gcap"></span><span class="dots"></span></div></div>
+      </div>
+    </article>
+
+    <article class="case wide" id="c-multi" role="tabpanel" aria-labelledby="t-multi" hidden>
+      <div class="wide-top">
+        <div>
+          <h3>Multimeter: un analizzatore da studio in un solo file HTML</h3>
+          <p class="lead">Serve a guardare la musica mentre la ascolti: quanto è forte, come si distribuiscono bassi e acuti, quanto è largo lo stereo. Mi serviva per controllare i miei mix; si apre nel browser, niente da installare.</p>
+          <div class="t-only"><div><div class="pcc">
+            <div><h4>Sotto</h4><p>Web Audio API: AudioContext e AnalyserNode, ChannelSplitter per i canali, Canvas 2D per i grafici, MediaRecorder per esportare in video i visualizzatori sincronizzati con l'audio.</p></div>
+          </div></div></div>
+        </div>
+        <div>
+          <ul class="facts"><li><b>LUFS</b><span>livelli e loudness, cioè quanto forte la sente l'orecchio</span></li><li><b>FFT</b><span>analizzatore di frequenze e spettrogramma 2D e 3D</span></li><li><b>L/R</b><span>campo stereo: lissajous, polare, correlazione</span></li></ul>
+          <div class="links"><a class="btn ghost desk-only" href="multimeter/">Apri a schermo intero ↗</a><a class="btn ghost" href="https://github.com/saverio-moretti-dev/multimeter">Codice su GitHub ↗</a></div>
+        </div>
+      </div>
+      <div class="stage">
+        <video class="demo" src="demo/multimeter.mp4" poster="demo/multimeter-poster.jpg" muted loop playsinline controls preload="none" aria-label="Multimeter in funzione su «In my head», una mia traccia"></video>
+        <div class="cap"><span>Nel video suona «In my head», una mia traccia. Da computer puoi aprire l'app vera con «Apri a schermo intero» e caricare un tuo file.</span></div>
+      </div>
+    </article>
+
+    <article class="case" id="c-guard" role="tabpanel" aria-labelledby="t-guard" hidden>
+      <div>
+        <h3>Guardaroba</h3>
+        <p class="lead" style="margin-bottom:14px">Dopo un trasloco io e la mia compagna abbiamo iniziato a vendere su Vinted vestiti e oggetti usati. Stare dietro a foto, descrizioni e dati di ogni annuncio era complicato: ho scritto un'app.</p>
+        <p class="what" id="guardWhat"></p>
+        <ul class="facts" style="margin-top:18px"><li><b>2</b><span>telefoni sullo stesso archivio, senza sovrascriversi</span></li><li><b>offline</b><span>una coda che non perde foto e modifiche</span></li><li><b>0</b><span>framework: HTML e JavaScript</span></li></ul>
+        <div class="t-only"><div><div class="pcc">
+          <div><h4>Come</h4><p>Foto salvate in cloud; foto condivise con un'app di AI per farsi scrivere i testi, che si copiano su Vinted con due tocchi; collegamento a Redrip per gestire il guardaroba dal computer.</p></div>
+        </div></div></div>
+        <div class="links"><a class="btn ghost" href="https://github.com/saverio-moretti-dev/guardaroba">Codice su GitHub ↗</a></div>
+      </div>
+      <div class="stage">
+        <div class="gal phone" id="galGuard"><div class="shot"><img src="img/guardaroba-6766.webp" width="585" height="1266" alt="" loading="lazy"><button type="button" class="nav prev" aria-label="Immagine precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nav next" aria-label="Immagine successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="cap"><span class="gcap"></span><span class="dots"></span></div></div>
+      </div>
+    </article>
+
+    <article class="case" id="c-agenti" role="tabpanel" aria-labelledby="t-agenti" hidden>
+      <div>
+        <h3>Un sistema mio per Claude Code: meno token, lavoro migliore</h3>
+        <p class="lead">Claude Code a ogni sessione riparte da zero, e io porto avanti più progetti insieme con un piano dai consumi limitati. Il sistema che ho costruito fa due cose insieme: spende meno token, perché ogni sessione legge solo ciò che le serve e non rifà il lavoro già fatto; e alza la qualità, perché parte da decisioni già prese e ogni risultato viene collaudato prima di arrivare a me.</p>
+        <ul class="facts"><li><b>17</b><span>repository tenute allineate da uno script mio</span></li><li><b>3</b><span>comandi miei per passare il lavoro fra sessioni: /superagente, /passaggio, /riparti</span></li><li><b>1</b><span>app mia per il consumo dei token: tetti per sessione e per giorno</span></li></ul>
+        <div class="t-only"><div><div class="pcc">
+          <div><h4>Di chi è cosa</h4><p>Claude Code è di Anthropic. Regole, struttura, strumenti in Python e app dei token li ho progettati io.</p></div>
+        </div></div></div>
+        <div class="links"><a class="btn ghost" href="https://github.com/saverio-moretti-dev/superagent-method">Metodo su GitHub ↗</a><a class="btn ghost" href="https://github.com/saverio-moretti-dev/dont-waste-your-token">App dei token su GitHub ↗</a></div>
+      </div>
+      <div class="stage">
+        <div class="gal deck" id="galAgenti"><div class="shot"><div class="slide"><p class="eyebrow">1 / 8</p><h4>Conoscenze ad albero</h4><p>Tutto ciò che si impara sta in stanze collegate a strati: una mappa, poi le stanze per argomento, poi le fonti. Ogni agente legge solo lo strato che gli serve: meno token, meno errori. Uno script segnala le stanze diventate vecchie.</p><div class="flow"><span>mappa</span><i></i><span>stanza</span><i></i><span>fonte</span></div></div><div class="slide"><p class="eyebrow">2 / 8</p><h4>Superagente e agenti</h4><p>Un agente per progetto, ognuno nel suo recinto: non legge i progetti degli altri. Il superagente coordina, distribuisce gli ordini, controlla le consegne e fa da tramite con me. Un ordine fra agenti vale solo se è scritto in un registro verificabile.</p><div class="flow"><span>io</span><i></i><span>superagente</span><i></i><span>agenti di progetto</span></div></div><div class="slide"><p class="eyebrow">3 / 8</p><h4>Comandi miei</h4><p>Tre comandi personalizzati per Claude Code. /passaggio scrive la nota per la sessione successiva. /riparti riprende da quella nota: pochi token invece di rileggere tutto, e nessuna decisione dimenticata. /superagente ricrea il coordinatore e lo stato di tutti i progetti.</p><div class="flow"><span>/passaggio</span><i></i><span>/riparti</span><i></i><span>/superagente</span></div></div><div class="slide"><p class="eyebrow">4 / 8</p><h4>Prova cieca</h4><p>Prima di consegnare un testo, un sito o una proposta, lo faccio giudicare da agenti «ciechi»: senza memoria, senza file, solo ricerca web. Ognuno interpreta un ruolo inventato, per esempio un titolare o un cliente diffidente, e dice cosa non lo convince. Poi verifico che la prova sia valida.</p><div class="flow"><span>consegna</span><i></i><span>tester senza memoria</span><i></i><span>ruolo inventato</span><i></i><span>giudizio</span></div></div><div class="slide"><p class="eyebrow">5 / 8</p><h4>Processo a fasi</h4><p>Per i compiti in cui un errore costa: un agente fa la ricerca e la salva, io approvo il piano, poi costruzione, prove cieche e consegna.</p><div class="flow"><span>ricerca</span><i></i><span>piano approvato</span><i></i><span>costruzione</span><i></i><span>prove cieche</span><i></i><span>consegna</span></div></div><div class="slide"><p class="eyebrow">6 / 8</p><h4>Ricerche mai ripetute</h4><p>Ogni ricerca fatta finisce in un registro, con la sua conclusione. Prima di cercare di nuovo, uno script la ritrova: nessun agente rifà il lavoro di un altro, e nessun token si spende due volte.</p><div class="flow"><span>ricerca</span><i></i><span>registro</span><i></i><span>script che la ritrova</span></div></div><div class="slide"><p class="eyebrow">7 / 8</p><h4>Token razionati</h4><p>Un'app mia misura il consumo per sessione e per settimana, mette tetti giornalieri e pianifica i lavori non urgenti prima del ripristino settimanale.</p><div class="flow"><span>consumo</span><i></i><span>tetto</span><i></i><span>lavori pianificati</span></div></div><div class="slide"><p class="eyebrow">8 / 8</p><h4>Imparare da me</h4><p>Ogni correzione che faccio diventa una regola scritta che tutti gli agenti leggono. Il sistema si adatta a come lavoro io e non ripete lo stesso errore: meno correzioni, meno token spesi a rifare.</p><div class="flow"><span>correzione</span><i></i><span>regola scritta</span><i></i><span>tutti gli agenti</span></div></div><button type="button" class="nav prev" aria-label="Scheda precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nav next" aria-label="Scheda successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="cap"><span class="gcap"></span><span class="dots"></span></div></div>
+      </div>
+    </article>
+
+    <p class="mute" style="margin:28px 0 0;font-size:14.5px;max-width:62ch">Produco anche musica elettronica come SEM Brana e gestisco da solo promozione e sito, con varie integrazioni di AI nella gestione. Il multimeter è nato lì.</p>
+  </div>
+</section>
+
+<section id="contatti" class="in blk contact">
+  <h2>Cerchi uno sviluppatore e‑commerce?</h2>
+  <p class="intro" style="margin:0">Scrivimi una email: ti mando il CV con date, ruoli e numero di telefono.</p>
+  <div class="links"><a class="btn" href="mailto:saveriomoretti94@gmail.com">Scrivimi una email</a><a class="btn ghost" href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/saverio-moretti-dev">GitHub ↗</a></div>
+  <dl>
+    <dt>Email</dt><dd>saveriomoretti94@gmail.com</dd>
+    <dt>Dove</dt><dd>Vivo ad Arezzo e lavoro anche da remoto</dd>
+    <dt>Lingue</dt><dd>Italiano; inglese B1, leggo e scrivo documentazione tecnica</dd>
+  </dl>
+</section>
+</main>
+
+<footer><div class="in"><p>Questo sito l'ho progettato io; il codice l'ha scritto Claude Code, come per i miei moduli.</p><p>I lavori fatti in azienda sono raccontati senza il loro codice né i loro dati.</p><p>Saverio Moretti</p></div></footer>
+
+<script>
+/* interruttore In breve / Tecnico, ricordato fra le visite */
+const root=document.documentElement,sw=[...document.querySelectorAll('.sw button')];
+function mode(t){root.classList.toggle('tech',t);sw.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===t));try{localStorage.setItem('tech',t?'1':'0')}catch(e){}}
+sw.forEach(b=>b.onclick=()=>mode(b.dataset.m==='1'));
+try{if(localStorage.getItem('tech')==='1')mode(true)}catch(e){}
+
+/* schede: ogni gruppo di tab mostra un pannello alla volta */
+document.querySelectorAll('[role=tablist]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role=tab]')];
+  const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
+  pick(tabs.find(t=>t.getAttribute('aria-selected')==='true'));
+});
+
+/* video del multimeter: si scarica e parte solo quando la sua scheda è aperta; fermo con «riduci movimento» */
+(function(){const v=document.querySelector('video.demo'),p=document.getElementById('c-multi'),still=matchMedia('(prefers-reduced-motion: reduce)');
+  new MutationObserver(()=>{if(p.hidden)v.pause();else if(!still.matches)v.play().catch(()=>{})}).observe(p,{attributes:true,attributeFilter:['hidden']})})();
+
+/* gallerie a scorrimento: frecce, puntini, trascinamento col dito */
+function gallery(id,items,whatId){
+  const g=document.getElementById(id),im=g.querySelector('img'),cap=g.querySelector('.gcap'),dots=g.querySelector('.dots'),what=document.getElementById(whatId);let i=0;
+  const show=k=>{i=(k+items.length)%items.length;const[s,n,w]=items[i];im.src=s;im.alt=n;cap.textContent=n;what.innerHTML=w;[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i))};
+  items.forEach((it,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it[1]);b.onclick=()=>show(j);dots.append(b)});
+  g.querySelector('.prev').onclick=()=>show(i-1);g.querySelector('.next').onclick=()=>show(i+1);
+  let x0=null;const sh=g.querySelector('.shot');
+  sh.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  sh.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+  items.forEach(it=>{const p=new Image();p.src=it[0]});
+  show(0);
+}
+gallery('galPlug',[
+ ['img/plugin-eq.webp','basic_eq · in Logic Pro','<b>Equalizzatore.</b> Alza o abbassa singole zone di frequenza, dai bassi agli acuti. La curva è ciò che il plugin fa; sotto si vede lo spettro del suono in tempo reale.'],
+ ['img/plugin-comp.webp','basic_comp · in Logic Pro','<b>Compressore.</b> Riduce la differenza fra parti forti e deboli: i colpi più forti vengono abbassati. A sinistra la curva di risposta, al centro quanto sta riducendo, momento per momento.'],
+ ['img/plugin-lfo.webp','basic_lfo · in Logic Pro','<b>LFO.</b> Un oscillatore lento che muove nel tempo un altro parametro, per esempio il volume o un filtro, e fa «respirare» il suono.'],
+ ['img/plugin-filter.webp','double_filter · in Logic Pro','<b>Doppio filtro.</b> Due filtri, in serie o in parallelo, che tagliano i bassi o gli acuti. La curva bianca mostra cosa passa.']],'plugWhat');
+gallery('galGuard',[
+ ['img/guardaroba-6766.webp','Nuovo articolo','<b>Nuovo articolo.</b> Scatti le foto o le prendi dalla galleria; l\'articolo entra fra quelli da compilare.'],
+ ['img/guardaroba-6767.webp','Articoli','<b>Articoli.</b> Ogni capo mostra a che punto è: da creare, bozza, pubblicato, venduto. Si cerca per brand, titolo o taglia.'],
+ ['img/guardaroba-6770.webp','Foto pronte','<b>Foto pronte.</b> Scegli le foto e le condividi con l\'app di AI che scrive il testo; poi «Copia su Vinted».'],
+ ['img/guardaroba-6768.webp','Pubblica','<b>Pubblica.</b> Bozze e annunci pronti: un tocco apre Vinted, un altro segna l\'articolo come pubblicato.']],'guardWhat');
+
+(function(){const g=document.getElementById('galAgenti'),sl=[...g.querySelectorAll('.slide')],dots=g.querySelector('.dots'),cap=g.querySelector('.gcap');let i=0;
+  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((x,j)=>{x.classList.toggle('cur',j===i);x.setAttribute('aria-hidden',j!==i)});cap.textContent=sl[i].querySelector('h4').textContent;[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i))};
+  sl.forEach((x,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',x.querySelector('h4').textContent);b.onclick=()=>show(j);dots.append(b)});
+  g.querySelector('.prev').onclick=()=>show(i-1);g.querySelector('.next').onclick=()=>show(i+1);
+  let x0=null;const sh=g.querySelector('.shot');sh.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  sh.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});show(0)})();
+
+</script>
+</body>
+</html>

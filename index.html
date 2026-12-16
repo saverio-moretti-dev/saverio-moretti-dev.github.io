@@ -45,6 +45,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--acc);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
 .skip:focus{top:10px}
+main:focus{outline:none}
 [id]{scroll-margin-top:76px}
 
 /* barra */
@@ -83,6 +84,7 @@ a{color:inherit}
 .tabs button small{font:12px var(--f-mono);color:var(--mute)}
 .tabs button[aria-selected="true"]{border-color:var(--acc);background:var(--acc-dim)}
 .tabs button:hover{border-color:#3a4148}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .case>*{min-width:0}
@@ -209,7 +211,7 @@ footer p{margin:0}
 </header>
 <nav class="mnav in" aria-label="Sezioni"><a href="#lavoro">Lavoro</a><a href="#metodo">Metodo</a><a href="#officina">Officina</a><a href="#contatti">Contatti</a></nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="in hero">
   <h1>Costruisco con l'AI gli strumenti che mancano a un e‑commerce. <em>Poi li collaudo.</em></h1>
   <p>Ho lavorato in aziende costruendo moduli per il back office PrestaShop, integrazioni API e automazioni per l'e‑commerce. Vivo ad Arezzo e lavoro anche da remoto.</p>
@@ -509,7 +511,7 @@ try{if(localStorage.getItem('tech')==='1')mode(true)}catch(e){}
 document.querySelectorAll('[role=tablist]').forEach(list=>{
   const tabs=[...list.querySelectorAll('[role=tab]')];
   const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
-  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const k=e.key,j=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;if(j!==null){e.preventDefault();const n=tabs[(j+tabs.length)%tabs.length];pick(n);n.focus()}}});
   pick(tabs.find(t=>t.getAttribute('aria-selected')==='true'));
 });
 

@@ -42,11 +42,172 @@
 <div class="apertura">
 <h1>Saverio Moretti</h1>
 <p class="ruolo">Cerco un lavoro d'ufficio nel back office commerciale, negli acquisti o nella gestione dei cataloghi.</p>
+<p class="apertura-lavoro"><a class="bottone" href="./lavori/controllo-dati/">Come controllo i dati del catalogo</a></p>
 <div class="presentazione">
-<p>Mi chiamo Saverio Moretti e vivo ad Arezzo. Al momento lavoro in un e‑commerce di Arezzo che vende informatica nuova e ricondizionata, con 11‑12 persone, dove sono stato assunto a novembre 2024 per caricare i prodotti sul sito.</p>
-<p>Oggi seguo il catalogo (passato nel frattempo da circa 10.000 a oltre 130.000 prodotti), il gestionale e i rapporti con Amazon e con gli altri negozi online su cui vendiamo. Prima ho lavorato un anno come responsabile di produzione in un'azienda di serramenti, e prima ancora due anni come responsabile commerciale per il Nord Italia e l'estero in un'azienda chimica dei metalli preziosi, con trasferte in Francia e in Germania.</p>
-<p>In queste pagine ho raccolto i lavori che ho fatto, spiegati in modo che si capiscano anche senza conoscere i programmi che uso, e tre file Excel d'esempio da scaricare e aprire (le formule sono costruite come quelle che uso, i dati li ho inventati).</p>
+<p>Vivo ad Arezzo e al momento lavoro in un e‑commerce che vende informatica nuova e ricondizionata, con 11‑12 persone, dove sono entrato a novembre 2024 per caricare i prodotti sul sito. Oggi seguo il catalogo, passato da circa 10.000 a oltre 130.000 prodotti, il gestionale e i rapporti con Amazon e con gli altri negozi online. Prima ho lavorato un anno come responsabile di produzione in un'azienda di serramenti e due anni come responsabile commerciale per il Nord Italia e l'estero in un'azienda chimica dei metalli preziosi.</p>
 </div>
+<figure aria-labelledby="foglio-didascalia" class="foglio">
+<figcaption id="foglio-didascalia">Quando arriva un listino nuovo da un fornitore, prima di caricarlo confronto ogni articolo con il gestionale e con il sito, e in rosso escono i controlli che non tornano. Questo è un pezzo del file d'esempio che ho preparato con dati inventati, dove su 50 articoli 37 hanno almeno un problema.</figcaption>
+<div class="foglio-finestra">
+<p class="foglio-titolo"><span>controllo-listino-esempio.xlsx</span> <span>dati inventati</span></p>
+<p aria-hidden="true" class="foglio-formula"><span class="foglio-cella">J3</span><span class="foglio-fx">fx</span><code>=LET(prezzogestionale;CERCA.X([@EAN];Gestionale[EAN];Gestionale[Prezzo acquisto];"non trovato");SE(prezzogestionale="non trovato";"no";SE(prezzogestionale="";"no";SE(prezzogestionale&lt;&gt;[@Prezzo];"sì";"no"))))</code></p>
+<div aria-label="Estratto del foglio Controlli, scorre di lato" class="foglio-griglia scorre" role="region" tabindex="0">
+<table>
+<caption class="visivamente-nascosto">Foglio Controlli, righe da 2 a 9 su 51: per ogni articolo del listino, sì dove il controllo trova un problema</caption>
+<thead>
+<tr aria-hidden="true" class="lettere">
+<td class="n"></td>
+<td>A</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td class="scelta-col">J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">1</td>
+<th scope="col">Codice fornitore</th>
+<th scope="col">Unità</th>
+<th class="num" scope="col">Prezzo</th>
+<th scope="col">Doppione</th>
+<th scope="col">Prezzo a zero</th>
+<th scope="col">Manca nel gestionale</th>
+<th scope="col">Prezzo vuoto nel gestionale</th>
+<th scope="col">Prezzo diverso</th>
+<th scope="col">Manca sul sito</th>
+<th scope="col">Unità da uniformare</th>
+<th class="num" scope="col">Problemi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td aria-hidden="true" class="n">2</td>
+<th scope="row">ALF-1001</th>
+<td>PZ</td>
+<td class="num">18,13</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">3</td>
+<th scope="row">ALF-1002</th>
+<td>PZ</td>
+<td class="num">14,82</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="si scelta">sì</td>
+<td>no</td>
+<td>no</td>
+<td class="num si">1</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">4</td>
+<th scope="row">ALF-1003</th>
+<td>PZ</td>
+<td class="num">6,36</td>
+<td>no</td>
+<td>no</td>
+<td class="si">sì</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="num si">1</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">5</td>
+<th scope="row">ALF-1004</th>
+<td>pz.</td>
+<td class="num">18,61</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="si">sì</td>
+<td class="num si">1</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">6</td>
+<th scope="row">ALF-1005</th>
+<td>PZ</td>
+<td class="num">6,06</td>
+<td class="si">sì</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="si">sì</td>
+<td>no</td>
+<td class="num si">2</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">7</td>
+<th scope="row">ALF-1006</th>
+<td>PZ</td>
+<td class="num">4,91</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">8</td>
+<th scope="row">ALF-1007</th>
+<td>PZ</td>
+<td class="num">15,03</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td class="si">sì</td>
+<td>no</td>
+<td class="num si">1</td>
+</tr>
+<tr>
+<td aria-hidden="true" class="n">9</td>
+<th scope="row">ALF-1008</th>
+<td>PZ</td>
+<td class="num">0,00</td>
+<td>no</td>
+<td class="si">sì</td>
+<td>no</td>
+<td>no</td>
+<td class="si">sì</td>
+<td>no</td>
+<td>no</td>
+<td class="num si">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p aria-hidden="true" class="foglio-schede"><span>Leggimi</span><span>Listino fornitore</span><span>Gestionale</span><span>Sito</span><span class="attiva">Controlli</span><span>Riepilogo</span></p>
+</div>
+<p class="foglio-nascoste">Ho nascosto le colonne EAN e Famiglia<span class="solo-telefono"> e Unità</span>.<span class="solo-scorre"> La tabella continua a destra.</span></p>
+</figure>
+<ul class="foglio-azioni" role="list">
+<li><a href="./excel/controllo-listino-esempio.xlsx" download>Scarica il file <span class="foglio-peso">Excel, 25 KB</span></a></li>
+<li><a href="./file-excel/#controllo">La formula spiegata</a></li>
+</ul>
 </div>
 <section aria-labelledby="lavori" class="sezione">
 <h2 id="lavori">I lavori</h2>

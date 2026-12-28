@@ -20,6 +20,12 @@
   --accento-chiaro: #e9eff9;
   --avviso: #f6efe6;
   --avviso-filetto: #b8a284;
+  /* colori del file Excel d'esempio (genera_excel.py), solo per il foglio dell'ingresso */
+  --excel-verde: #e2efda;
+  --excel-rosso: #ffc7ce;
+  --excel-rosso-testo: #9c0006;
+  --excel-griglia: #dde2e8;
+  --excel-scelta: #1d6b3a;
 
   --testo: "Albert Sans", system-ui, "Segoe UI", sans-serif;
   --titoli: "Barlow SC", "Arial Narrow", system-ui, sans-serif;
@@ -138,10 +144,82 @@ h1 .codice { font-size: 0.62em; vertical-align: 0.22em; margin-right: 0.15em; }
 .codice.anno { border-color: transparent; color: var(--secondo); text-align: left; padding-left: 0; }
 
 /* ---------- Ingresso ---------- */
-.ingresso main { padding-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
+.ingresso main { padding-top: clamp(1.5rem, 0.75rem + 3vw, 3rem); }
 .apertura h1 { font-size: clamp(2.4rem, 1.5rem + 4.5vw, 4.25rem); letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+.apertura .ruolo { margin-bottom: 1rem; }
 .presentazione { max-width: var(--colonna); }
-.presentazione p:first-child { font-size: 1.08em; }
+.presentazione p { margin-bottom: 0; }
+
+/* Il pezzo di foglio Excel: ricostruito in HTML dal file d'esempio (valori in cache del foglio Controlli) */
+.foglio { margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0; max-width: 60rem; display: flex; flex-direction: column; }
+/* la didascalia sta sopra il foglio: prima si dice cosa si guarda */
+.foglio > figcaption { margin: 0 0 0.75rem; }
+.foglio-nascoste { font-size: 0.8125rem; color: var(--secondo); margin: 0.4rem 0 0; }
+@media (min-width: 30rem) { .foglio-nascoste .solo-telefono { display: none; } }
+@media (min-width: 56rem) { .foglio-nascoste .solo-scorre { display: none; } }
+.foglio-finestra { border: 1px solid var(--filetto-forte); border-radius: 3px; background: var(--carta); overflow: hidden; }
+.foglio-titolo, .foglio-formula, .foglio-schede { margin: 0; display: flex; align-items: center; }
+.foglio-titolo { justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; padding: 0.4rem 0.75rem; background: var(--fondo-forte); border-bottom: 1px solid var(--filetto-forte); font-size: 0.8125rem; color: var(--secondo); }
+.foglio-titolo span:first-child { font-family: var(--titoli); font-weight: 600; font-size: 0.9375rem; color: var(--inchiostro); }
+.foglio-formula { gap: 0.6rem; padding: 0.3rem 0.75rem; border-bottom: 1px solid var(--filetto); font-size: 0.8125rem; min-width: 0; }
+.foglio-cella { font-family: var(--titoli); font-weight: 600; min-width: 2.5rem; padding-right: 0.6rem; border-right: 1px solid var(--filetto); }
+.foglio-fx { font-style: italic; color: var(--secondo); }
+.foglio-formula code { background: none; border: 0; padding: 0; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; overflow-wrap: normal; color: var(--inchiostro); }
+.foglio-griglia table { font-size: 0.8125rem; line-height: 1.3; width: 100%; min-width: 36rem; border-collapse: separate; border-spacing: 0; }
+.foglio-griglia th, .foglio-griglia td { padding: 0.28rem 0.45rem; border: 0; border-right: 1px solid var(--excel-griglia); border-bottom: 1px solid var(--excel-griglia); vertical-align: middle; text-align: left; font-family: var(--testo); }
+.foglio-griglia thead th { font-weight: 650; font-size: 0.75rem; line-height: 1.2; vertical-align: bottom; border-bottom: 1px solid var(--inchiostro); background: var(--carta); min-width: 4.4rem; }
+.foglio-griglia tbody td { background: var(--excel-verde); }
+.foglio-griglia tbody th { font-weight: 400; background: var(--excel-verde); white-space: nowrap; }
+.foglio-griglia .num { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.foglio-griglia tbody td.si { background: var(--excel-rosso); color: var(--excel-rosso-testo); font-weight: 600; }
+.foglio-griglia .lettere td { background: var(--fondo); color: var(--secondo); text-align: center; font-size: 0.6875rem; padding: 0.1rem 0.3rem; border-bottom: 1px solid var(--filetto); }
+.foglio-griglia .lettere .scelta-col { background: var(--fondo-forte); color: var(--inchiostro); font-weight: 600; }
+.foglio-griglia td.n { background: var(--fondo); color: var(--secondo); text-align: center; font-size: 0.6875rem; width: 1.9rem; min-width: 1.9rem; padding: 0.1rem 0.25rem; border-right: 1px solid var(--filetto); }
+/* il numero di riga e il codice restano fermi mentre la tabella scorre, come i riquadri bloccati del file */
+.foglio-griglia .n { position: sticky; left: 0; z-index: 2; }
+.foglio-griglia tr > :nth-child(2) { position: sticky; left: 1.9rem; z-index: 1; box-shadow: 1px 0 0 var(--filetto-forte); }
+.foglio-griglia .lettere td:nth-child(2) { background: var(--fondo); }
+.foglio-griglia td.scelta { outline: 2px solid var(--excel-scelta); outline-offset: -2px; }
+.foglio-schede { gap: 0; padding: 0 0.5rem; background: var(--fondo); border-top: 1px solid var(--filetto); font-size: 0.75rem; color: var(--secondo); white-space: nowrap; overflow: hidden; }
+.foglio-schede span { padding: 0.3rem 0.65rem; border-right: 1px solid var(--filetto); }
+.foglio-schede .attiva { background: var(--carta); color: var(--excel-scelta); font-weight: 650; box-shadow: inset 0 -2px 0 var(--excel-scelta); }
+.foglio figcaption { font-size: 0.9375rem; color: var(--inchiostro); max-width: var(--colonna); }
+.foglio-azioni { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; max-width: none; }
+.foglio-azioni a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-family: var(--titoli); font-weight: 500; font-size: 1.0625rem; }
+.foglio-peso { font-family: var(--testo); font-size: 0.8125rem; color: var(--secondo); }
+.bottone {
+  padding: 0.45rem 1rem; background: var(--accento); color: #fff; text-decoration: none; border-radius: 3px;
+  font-weight: 600 !important; min-height: 48px !important;
+}
+.bottone:hover { background: var(--accento-scuro); color: #fff; }
+/* telefono: prima la cosa fatta (il foglio), poi la presentazione */
+.apertura { display: flex; flex-direction: column; }
+.apertura > h1 { order: 0; } .apertura > .ruolo { order: 1; } .apertura > .apertura-lavoro { order: 2; }
+.apertura > .foglio { order: 3; } .apertura > .foglio-azioni { order: 4; } .apertura > .presentazione { order: 5; margin-top: 1.5rem; }
+.apertura-lavoro { margin: 0; }
+.apertura-lavoro .bottone { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--titoli); font-size: 1.0625rem; }
+/* computer: nome, ruolo e lavoro a sinistra, presentazione a destra, il foglio sotto a tutta larghezza */
+@media (min-width: 56rem) {
+  .apertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; column-gap: 3rem; align-items: start; }
+  .apertura h1 { font-size: clamp(2.6rem, 1rem + 2.6vw, 3.5rem); white-space: nowrap; }
+  .ingresso main { padding-top: 2rem; }
+  .apertura > h1, .apertura > .ruolo, .apertura > .apertura-lavoro { grid-column: 1; }
+  .apertura > .presentazione { grid-column: 2; grid-row: 1 / span 3; padding-top: 0.6rem; margin-top: 0; }
+  .apertura > .foglio, .apertura > .foglio-azioni { grid-column: 1 / -1; }
+  .apertura .ruolo { margin-bottom: 1.25rem; }
+  .foglio > figcaption { max-width: 52rem; }
+}
+/* telefono: Unità nascosta come una colonna nascosta di Excel (le lettere saltano da A a E), così i controlli si vedono subito */
+.apertura-lavoro .bottone { width: 100%; }
+.foglio-griglia tr > :nth-child(3) { display: none; }
+/* telefono: la barra della formula si toglie (illeggibile a quella larghezza e riferita a una colonna fuori vista) */
+.foglio-formula { display: none; }
+@media (min-width: 30rem) {
+  .foglio-formula { display: flex; }
+  .apertura-lavoro .bottone { width: auto; }
+  .foglio-griglia table { min-width: 42rem; }
+  .foglio-griglia tr > :nth-child(3) { display: table-cell; }
+}
 .sezione { border-top: 1px solid var(--inchiostro); margin-top: var(--passo); }
 .sezione > h2, .sezione > div > h2 { margin-top: 1rem; }
 .sezione-nota { color: var(--secondo); }
@@ -355,6 +433,9 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow
   h2, h3 { break-after: avoid; }
   main a[href^="http"]::after, .piede a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #444; overflow-wrap: anywhere; }
   .riga-listino > a:hover { background: none; }
+  .foglio-griglia table { min-width: 0; font-size: 7.5pt; }
+  .foglio-griglia .n, .foglio-griglia tr > :nth-child(2) { position: static; box-shadow: none; }
+  .bottone { background: none; color: #000; border: 1px solid #000; }
   pre { white-space: pre-wrap; }
   .scarica { background: none; color: #000; border: 1px solid #000; }
 }

@@ -38,7 +38,7 @@
   <div class="linguetta" aria-hidden="true"><span><b>L1</b><span class="linguetta-nome"> · Il catalogo</span></span></div>
   <main id="contenuto" tabindex="-1">
 <header class="scheda-testa"><h1><span class="codice">L1</span> Il catalogo, da 10.000 a oltre 130.000 prodotti, una marca alla volta</h1><ul class="etichette" aria-label="Utile per"><li>Cataloghi</li><li>Anagrafica articoli</li><li>Excel</li><li>Gestionale</li></ul></header><h2>Il problema</h2>
-<p>Ogni marca nuova che entra in catalogo porta con sé centinaia di varianti, perché lo stesso telefono esiste in più memorie, in più colori e in quattro condizioni (nuovo e ricondizionato di grado A, B e C). Ognuna va creata nel gestionale e sul sito con codice, titolo e descrizione. Fatto a mano, un prodotto alla volta, è un lavoro lunghissimo, e basta un codice scritto in modo diverso per ritrovarsi con un doppione.</p>
+<p>Ogni marca nuova che entra in catalogo porta con sé centinaia di varianti, perché lo stesso telefono esiste in più memorie, in più colori e in quattro condizioni (nuovo e ricondizionato di grado A, B e C). Ognuna va creata nel gestionale e sul sito con codice, titolo e descrizione. Fatto a mano, un prodotto alla volta, è un lavoro lunghissimo. Basta un codice scritto in modo diverso per ritrovarsi con un doppione.</p>
 <h2>Cosa ho fatto</h2>
 <p>Ho messo a punto un metodo che si ripete uguale per ogni marca. Parto dall'elenco completo dei modelli sul sito del produttore, costruisco i codici con una regola fissa e confronto tutto con quello che c'è già nel gestionale e sul sito, così carico solo quello che manca.</p>
 <p>Il lavoro vero si fa in un file Excel di nove fogli (modelli, sigle, colori, condizioni e i file pronti per il gestionale e per il sito). Il gestionale accetta titoli di al massimo 79 caratteri, quindi ho costruito una formula con CERCA.X e LET che compone il titolo aggiungendo i dati in ordine di importanza finché c'è posto. Le formule le costruisco io, e mentre lavoro con il file aperto uso l'IA per le modifiche ripetitive sul foglio.</p>
@@ -48,7 +48,7 @@
 <figure class="figura">
 <svg class="schema" viewBox="0 0 360 470" role="img" aria-labelledby="c-tit c-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="c-tit">Il catalogo di una marca, prima e dopo</title>
-<desc id="c-desc">Prima: ogni prodotto si crea a mano, uno alla volta, prima nel gestionale e poi sul sito. Dopo: dall'elenco del produttore un solo foglio Excel prepara varianti, codici e titoli, li confronta con quello che esiste già e produce un file per il gestionale e uno per il sito.</desc>
+<desc id="c-desc">Prima: ogni prodotto si crea a mano, uno alla volta, prima nel gestionale e poi sul sito. Dopo: dall'elenco del produttore un solo file Excel prepara varianti, codici e titoli, li confronta con quello che esiste già e produce un file per il gestionale e uno per il sito.</desc>
 <defs><marker id="c-fr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="s-punta"/></marker></defs>
 <text class="s-titoletto" x="0" y="16">Prima</text>
 <g class="s-riga-prima">
@@ -78,7 +78,7 @@
 <rect class="s-riquadro" x="0" y="406" width="170" height="50" rx="3"/><text class="s-testo" x="85" y="428" text-anchor="middle">File per</text><text class="s-testo" x="85" y="446" text-anchor="middle">il gestionale</text>
 <rect class="s-riquadro" x="190" y="406" width="170" height="50" rx="3"/><text class="s-testo" x="275" y="428" text-anchor="middle">File per</text><text class="s-testo" x="275" y="446" text-anchor="middle">il sito</text>
 </svg>
-<figcaption>Prima e dopo. In alto ogni prodotto si crea a mano, uno alla volta, nel gestionale e poi sul sito. In basso un solo foglio prepara tutte le varianti, le confronta con quello che esiste già e produce i due file da caricare.</figcaption>
+<figcaption>Prima e dopo. In alto ogni prodotto si crea a mano, uno alla volta, nel gestionale e poi sul sito. In basso un solo file Excel prepara tutte le varianti, le confronta con quello che esiste già e produce i due file da caricare.</figcaption>
 </figure>
 
 <div class="procedura">
@@ -87,13 +87,13 @@
 <li>Prendo l'elenco completo dei modelli dal sito del produttore.</li>
 <li>Per ogni modello creo le varianti di memoria e colore, ognuna nelle quattro condizioni.</li>
 <li>Costruisco il codice di ogni variante con una regola fissa, uguale per tutte le marche.</li>
-<li>Confronto le varianti con il gestionale e con il sito, per modello, memoria, colore e condizione, e tengo solo quelle che mancano.</li>
-<li>Compongo titolo e descrizione con le formule, e il titolo resta sempre entro i 79 caratteri.</li>
+<li>Confronto le varianti con il gestionale e con il sito, per modello, RAM, memoria, colore e condizione. Tengo solo quelle che mancano.</li>
+<li>Compongo titolo e descrizione con le formule. I pezzi in più entrano nel titolo solo se restano entro i 79 caratteri, e se già il nome di partenza è più lungo lo vedo segnato e lo accorcio a mano.</li>
 <li>Compilo i campi fissi (categoria, aliquota IVA, unità di misura) e preparo i file per il gestionale e per il sito.</li>
-<li>Carico nel gestionale solo dopo un ultimo controllo, e i file molto lunghi li divido in più parti.</li>
+<li>Carico nel gestionale solo dopo un ultimo controllo. I file molto lunghi li divido in più parti.</li>
 </ol>
 </div>
-<p>Il primo <a href="../../file-excel/#catalogo">file Excel d'esempio</a> rifà questo foglio in piccolo, con una marca inventata, e contiene la formula del titolo.</p>
+<p>Il primo <a href="../../file-excel/#catalogo">file Excel d'esempio</a> rifà questo foglio in piccolo, con una marca inventata e contiene la formula del titolo.</p>
 <details class="dettagli">
 <summary>Dettagli tecnici</summary>
 <p>Il codice di ogni variante segue lo schema <code>MARCA-SIGLA-COLORE-RAM-MEMORIA</code>, più <code>-A</code>, <code>-B</code> o <code>-C</code> per i ricondizionati, e si costruisce con CERCA.X sulle tabelle delle sigle. Il confronto con i prodotti già presenti si fa sul gestionale Danea Easyfatt, che per l'azienda è la fonte dei dati, e poi sul sito (PrestaShop). I codici a barre (EAN) e i codici Amazon (ASIN) si abbinano allo stesso articolo.</p>

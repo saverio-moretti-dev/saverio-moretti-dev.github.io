@@ -38,11 +38,11 @@
   <div class="linguetta" aria-hidden="true"><span><b>L3</b><span class="linguetta-nome"> · Prezzi su Amazon in 12 paesi</span></span></div>
   <main id="contenuto" tabindex="-1">
 <header class="scheda-testa"><h1><span class="codice">L3</span> Prezzi e offerte su Amazon in 12 paesi da una sola schermata</h1><ul class="etichette" aria-label="Utile per"><li>Listini e prezzi</li><li>Vendite estero</li><li>Rapporti con i marketplace</li></ul></header><h2>Il problema</h2>
-<p>Amazon ha un negozio separato per ogni paese (Italia, Germania, Francia, Spagna e così via) e lo stesso prodotto in ognuno di questi negozi ha la sua offerta, con prezzo, quantità e titolo propri. L'azienda vende in 12 di questi negozi, e le modifiche si facevano a mano dal pannello dei venditori di Amazon, un paese alla volta.</p>
+<p>Amazon ha un negozio separato per ogni paese (Italia, Germania, Francia, Spagna e così via) e lo stesso prodotto in ognuno di questi negozi ha la sua offerta, con prezzo, quantità e titolo propri. L'account dell'azienda su Amazon comprende 12 di questi negozi nazionali. Le modifiche si facevano a mano dal pannello dei venditori di Amazon, un paese alla volta.</p>
 <h2>Cosa ho fatto</h2>
 <p>Con l'aiuto dell'IA ho costruito uno strumento che lavora dal pannello del nostro sito. Si parte da un elenco di codici o da un file Excel, si vede l'offerta di un prodotto in tutti i 12 paesi e si cambiano prezzi e quantità anche su tanti prodotti insieme. Prima di scrivere su Amazon lo strumento mostra cosa cambierà, salva com'erano le offerte e permette di annullare la modifica.</p>
 <h2>Il risultato</h2>
-<p>Prima di usarlo in azienda l'ho provato con 239 test automatici su una copia del sito, ed è in uso da ottobre 2026. Il tempo risparmiato non l'ho misurato, posso dire però che una modifica che prima andava ripetuta fino a 12 volte adesso si fa una volta sola.</p>
+<p>Prima di usarlo in azienda l'ho provato con 239 prove automatiche su una copia del sito, ed è in uso da ottobre 2026. Il tempo risparmiato non l'ho misurato, posso dire però che una modifica che prima andava ripetuta fino a 12 volte adesso si fa una volta sola.</p>
 <h2>Da vedere</h2>
 <figure class="figura">
 <svg class="schema" viewBox="0 0 360 470" role="img" aria-labelledby="a-tit a-desc" xmlns="http://www.w3.org/2000/svg">
@@ -76,7 +76,7 @@
 <figcaption>Un prodotto, 12 negozi. Prima ogni offerta si cambiava a mano nel pannello di Amazon, paese per paese. Adesso si parte da un elenco o da un file, si vede l'anteprima delle 12 offerte e si scrive una volta sola, con la possibilità di tornare indietro.</figcaption>
 </figure>
 
-<p>Il terzo <a href="../../file-excel/#prezzi">file Excel d'esempio</a> calcola le offerte di 20 prodotti inventati negli 11 negozi europei di Amazon, con una regola di prezzo inventata, e segna quelle che cambiano rispetto a oggi.</p>
+<p>Il terzo <a href="../../file-excel/#prezzi">file Excel d'esempio</a> calcola le offerte di 20 prodotti inventati in 11 negozi europei di Amazon scelti per l'esempio, con una regola di prezzo inventata. Poi segna quelle che cambiano rispetto a oggi.</p>
 <details class="dettagli">
 <summary>Dettagli tecnici</summary>
 <p>Lo strumento è un modulo di PrestaShop collegato all'interfaccia per i venditori di Amazon (SP-API). Cerca un prodotto per codice interno (SKU), per codice Amazon (ASIN), per codice a barre (EAN) o per nome, e la ricerca di un codice in tutti i 12 negozi richiede pochi secondi.</p>

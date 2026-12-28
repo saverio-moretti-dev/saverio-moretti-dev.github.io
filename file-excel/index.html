@@ -62,35 +62,35 @@
  pezzobatteria;&quot; &quot;&amp;batteria&amp;&quot;MAH&quot;;
  passo4;SE(LUNGHEZZA(passo3&amp;pezzobatteria)&lt;=limite;passo3&amp;pezzobatteria;passo3);
  passo4&amp;grado)
-</code></pre>
+</code></pre><span class="formula-scorre" aria-hidden="true">La formula continua a destra: scorri di lato.</span>
 </div>
 <p>Con LET do un nome a ogni pezzo del titolo, così la formula si legge quasi come una frase. Con CERCA.X prendo dal foglio Modelli il nome commerciale, lo schermo, la doppia SIM e la batteria del telefono. Se il telefono è ricondizionato tengo subito da parte lo spazio per « | GRADO A», così il limite di 79 caratteri vale anche con il grado.</p>
-<p>Parto da nome, memoria, colore e SMARTPHONE, poi provo ad aggiungere un pezzo alla volta e lo tengo solo se il titolo resta entro il limite. Alla fine attacco il grado e ottengo un titolo pronto per il gestionale. Nel file il taglio si vede bene sui modelli con il nome più lungo, dove la batteria resta fuori.</p>
+<p>Parto da nome, memoria, colore e SMARTPHONE, poi provo ad aggiungere un pezzo alla volta e lo tengo solo se il titolo resta entro il limite. Alla fine attacco il grado e ottengo un titolo pronto per il gestionale. Nel file il taglio si vede bene sui modelli con il nome più lungo, dove la batteria resta fuori. Se già il titolo di partenza supera i 79 caratteri la formula non lo accorcia, ma la colonna della lunghezza diventa rossa e lo sistemo a mano.</p>
 </section>
 <section aria-labelledby="t-controllo" class="file-excel" id="controllo">
 <h2 id="t-controllo">Controllo del listino</h2>
 <p class="file-dati"><a class="scarica" href="../excel/controllo-listino-esempio.xlsx" download>Scarica il file Controllo del listino <span>Excel, 25 KB</span></a> <span class="file-lavoro">serve al lavoro <a href="../lavori/controllo-dati/">L2 Controllo dei dati</a></span></p>
-<p>Il listino di un fornitore inventato (50 righe) si confronta con il gestionale e con il sito, e per ogni riga una tabella segna i problemi. Dice se è un doppione, se ha il prezzo a zero, se il prezzo è diverso da quello del gestionale, se manca nel gestionale o sul sito e se l'unità di misura va uniformata. Un foglio di riepilogo conta i problemi di ogni tipo, e dalla stessa tabella si fa una tabella pivot per famiglia di prodotto.</p>
+<p>Il listino di un fornitore inventato (50 righe) si confronta con il gestionale e con il sito, e per ogni riga una tabella segna i problemi. Dice se è un doppione, se ha il prezzo a zero, se il prezzo è diverso da quello del gestionale, se manca nel gestionale o sul sito e se l'unità di misura va uniformata. Un foglio di riepilogo conta i problemi di ogni tipo. Dalla stessa tabella si fa una tabella pivot per famiglia di prodotto.</p>
 <div class="formula">
 <p class="formula-nome">Il controllo del prezzo, foglio Controlli</p>
 <pre tabindex="0"><code>=LET(prezzogestionale;CERCA.X([@EAN];Gestionale[EAN];Gestionale[Prezzo acquisto];&quot;non trovato&quot;);
  SE(prezzogestionale=&quot;non trovato&quot;;&quot;no&quot;;
   SE(prezzogestionale=&quot;&quot;;&quot;no&quot;;
    SE(prezzogestionale&lt;&gt;[@Prezzo];&quot;sì&quot;;&quot;no&quot;))))
-</code></pre>
+</code></pre><span class="formula-scorre" aria-hidden="true">La formula continua a destra: scorri di lato.</span>
 </div>
 <p>Per ogni articolo del listino cerco il suo codice a barre nel gestionale con CERCA.X, e se non lo trovo la formula mi restituisce «non trovato» invece di un errore. LET mi permette di fare la ricerca una volta sola e di riusarne il risultato. Se l'articolo manca o non ha prezzo rispondo no, perché quei casi li segnalano altre colonne, altrimenti confronto i due prezzi e scrivo sì quando non coincidono.</p>
 </section>
 <section aria-labelledby="t-prezzi" class="file-excel" id="prezzi">
 <h2 id="t-prezzi">Prezzi per paese</h2>
 <p class="file-dati"><a class="scarica" href="../excel/prezzi-per-paese-esempio.xlsx" download>Scarica il file Prezzi per paese <span>Excel, 32 KB</span></a> <span class="file-lavoro">serve al lavoro <a href="../lavori/prezzi-paesi/">L3 Prezzi su Amazon</a></span></p>
-<p>Per l'esempio ho preso venti prodotti inventati e gli 11 negozi europei di Amazon, che fanno 220 offerte. La regola di prezzo e i cambi delle valute sono inventati e non sono quelli di nessuna azienda. Una colonna dice quali offerte cambiano rispetto a oggi, e con il filtro della tabella si vedono solo quelle.</p>
+<p>Per l'esempio ho preso venti prodotti inventati e 11 negozi europei di Amazon (non tutti i 12 dell'account dell'azienda), che fanno 220 offerte. La regola di prezzo e i cambi delle valute sono inventati e non sono quelli di nessuna azienda. Una colonna dice quali offerte cambiano rispetto a oggi. Con il filtro della tabella si vedono solo quelle.</p>
 <div class="formula">
 <p class="formula-nome">Il prezzo nuovo, foglio Offerte</p>
 <pre tabindex="0"><code>=ARROTONDA(([@[Prezzo Italia euro]]+[@[Maggiorazione euro]])*[@Cambio];0)-0,01
-</code></pre>
+</code></pre><span class="formula-scorre" aria-hidden="true">La formula continua a destra: scorri di lato.</span>
 </div>
-<p>Ogni riga è un prodotto in un paese. Con CERCA.X prendo il prezzo italiano dal foglio Prodotti, e la maggiorazione e il cambio dai fogli Regola e Paesi. Sommo la maggiorazione al prezzo italiano e moltiplico per il cambio, così ottengo il prezzo nella valuta del paese, poi arrotondo all'unità e tolgo un centesimo, così il prezzo finisce sempre in ,99.</p>
+<p>Ogni riga è un prodotto in un paese. Nelle colonne accanto, con CERCA.X, prendo il prezzo italiano dal foglio Prodotti, e la maggiorazione e il cambio dai fogli Regola e Paesi. Sommo la maggiorazione al prezzo italiano e moltiplico per il cambio, così ottengo il prezzo nella valuta del paese, poi arrotondo all'unità e tolgo un centesimo, così il prezzo finisce sempre in ,99.</p>
 </section>
   </main>
   <footer class="piede" id="contatti">

@@ -42,9 +42,9 @@
 <p>Ogni marca nuova che entra in catalogo porta con sé centinaia di varianti, perché lo stesso telefono esiste in più memorie, in più colori e in quattro condizioni (nuovo e ricondizionato di grado A, B e C). Ognuna va creata nel gestionale e sul sito con codice, titolo e descrizione. Fatto a mano, un prodotto alla volta, è un lavoro lunghissimo. Basta un codice scritto in modo diverso per ritrovarsi con un doppione.</p>
 <h2>Cosa ho fatto</h2>
 <p>Ho messo a punto un metodo che si ripete uguale per ogni marca. Parto dall'elenco completo dei modelli sul sito del produttore, costruisco i codici con una regola fissa e confronto tutto con quello che c'è già nel gestionale e sul sito, così carico solo quello che manca.</p>
-<p>Il lavoro vero si fa in un file Excel di nove fogli (modelli, sigle, colori, condizioni e i file pronti per il gestionale e per il sito). Il gestionale accetta titoli di al massimo 79 caratteri, quindi ho costruito una formula con CERCA.X e LET che compone il titolo aggiungendo i dati in ordine di importanza finché c'è posto. Le formule le costruisco io, e mentre lavoro con il file aperto uso l'IA per le modifiche ripetitive sul foglio.</p>
+<p>Il lavoro vero si fa in un file Excel di nove fogli (modelli, sigle, colori, condizioni e i file pronti per il gestionale e per il sito). Il gestionale accetta titoli di al massimo 79 caratteri, quindi ho costruito una formula con CERCA.X e LET che compone il titolo aggiungendo i dati in ordine di importanza, ognuno solo se nel titolo c'è ancora posto. Le formule le costruisco io, e mentre lavoro con il file aperto uso l'IA per le modifiche ripetitive sul foglio.</p>
 <h2>Il risultato</h2>
-<p>Il catalogo dell'azienda è passato da circa 10.000 prodotti nel 2024 a oltre 130.000 oggi, anche perché adesso carichiamo i cataloghi interi dei fornitori. Per una sola marca ho preparato in un unico foglio 460 righe pronte con il prezzo e altre 1.801 in attesa del prezzo, in tutto più di 2.200 righe preparate.</p>
+<p>Il catalogo dell'azienda è passato da circa 10.000 prodotti nel 2024 a oltre 130.000 oggi. Il salto si deve anche alla scelta di caricare per intero i cataloghi dei fornitori. Per una sola marca ho preparato in un unico foglio 460 righe pronte con il prezzo e altre 1.801 in attesa del prezzo, in tutto più di 2.200 righe preparate.</p>
 <h2>Da vedere</h2>
 <figure class="figura">
 <svg class="schema" viewBox="0 0 360 470" role="img" aria-labelledby="c-tit c-desc" xmlns="http://www.w3.org/2000/svg">
@@ -94,7 +94,7 @@
 <li>Carico nel gestionale solo dopo un ultimo controllo. I file molto lunghi li divido in più parti.</li>
 </ol>
 </div>
-<p>Il primo <a href="../../file-excel/#catalogo">file Excel d'esempio</a> rifà questo foglio in piccolo, con una marca inventata e contiene la formula del titolo.</p>
+<p>Il primo <a href="../../file-excel/#catalogo">file Excel d'esempio</a> rifà questo foglio in piccolo, con una marca inventata, e contiene la formula del titolo.</p>
 <details class="dettagli">
 <summary>Dettagli tecnici</summary>
 <p>Il codice di ogni variante segue lo schema <code>MARCA-SIGLA-COLORE-RAM-MEMORIA</code>, più <code>-A</code>, <code>-B</code> o <code>-C</code> per i ricondizionati, e si costruisce con CERCA.X sulle tabelle delle sigle. Il confronto con i prodotti già presenti si fa sul gestionale Danea Easyfatt, che per l'azienda è la fonte dei dati, e poi sul sito (PrestaShop). I codici a barre (EAN) e i codici Amazon (ASIN) si abbinano allo stesso articolo.</p>
@@ -104,11 +104,11 @@
   <footer class="piede" id="contatti">
     <div class="piede-dentro">
       <h2 class="piede-titolo">Contatti</h2>
-      <p class="piede-frase">Sarei contento di parlarne in un colloquio.</p>
+      <p class="piede-frase">Sarei contento di parlare di questi lavori in un colloquio.</p>
       <ul class="piede-link" role="list">
         <li><a href="mailto:saveriomoretti94@gmail.com">saveriomoretti94@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn</a></li>
-        <li><a href="https://saverio-moretti.pages.dev">Sito personale</a></li>
+        
       </ul>
       <p class="piede-nota">Pagine aggiornate a dicembre 2026. Gli schemi e i file Excel d'esempio usano dati inventati.</p>
     </div>

@@ -41,8 +41,8 @@
 <header class="scheda-testa"><h1><span class="codice">L5</span> Vendere senza IVA alle aziende di altri paesi UE, nel carrello e negli ordini</h1><ul class="etichette" aria-label="Utile per"><li>IVA e vendite UE</li><li>Amministrazione</li><li>Ordini</li></ul></header><h2>Il problema</h2>
 <p>Un'azienda di un altro paese dell'Unione europea che compra con una partita IVA valida non paga l'IVA italiana, ma solo se quella partita IVA risulta nel registro europeo (si chiama VIES) e se la merce esce davvero dall'Italia. In più ci sono casi previsti dalla legge in cui anche un rivenditore italiano compra senza IVA, perché l'imposta la versa lui (si chiama inversione contabile, in inglese «reverse charge»). Gli ordini poi devono arrivare al gestionale con le righe esenti scritte nel modo giusto.</p>
 <h2>Cosa ho fatto</h2>
-<p>Ho messo queste regole nel sito, con l'IA che scriveva il codice. Le ho impostate così. La richiesta di comprare senza IVA la approva una persona, la partita IVA si controlla sul registro europeo e, se qualcosa non torna, si applica l'IVA, perché nel dubbio è la scelta meno dannosa. Ho sistemato anche il passaggio degli ordini dal sito al gestionale, così le righe esenti arrivano già con le regole giuste.</p>
-<p>La prima versione dello strumento per l'inversione contabile l'ho scartata e rifatta. Copiava il controllo pensato per le aziende estere e chiedeva ai clienti documenti che, dopo aver letto le norme, ho capito che non erano obbligatori, quindi nella seconda versione basta una dichiarazione firmata una volta sola online. Gli ordini passano poi al gestionale con le regole dell'inversione contabile e del controllo della partita IVA europea.</p>
+<p>Ho messo queste regole nel sito con l'aiuto dell'IA. La richiesta di comprare senza IVA la approva una persona, la partita IVA si controlla sul registro europeo e, se qualcosa non torna, si applica l'IVA, perché nel dubbio è la scelta meno dannosa. Ho sistemato anche il passaggio degli ordini dal sito al gestionale, così le righe esenti arrivano già con le regole giuste.</p>
+<p>La prima versione dello strumento per l'inversione contabile l'ho scartata e rifatta. Copiava il controllo pensato per le aziende estere e chiedeva ai clienti documenti che, dopo aver letto le norme, ho capito che non erano obbligatori, quindi nella seconda versione basta una dichiarazione firmata una volta sola online.</p>
 <p>Non ho studiato contabilità, queste regole le ho imparate per farle funzionare nel sito e le ho controllate sulle norme.</p>
 <h2>Da vedere</h2>
 <figure class="figura">
@@ -78,16 +78,16 @@
 <details class="dettagli">
 <summary>Dettagli tecnici</summary>
 <p>Il controllo della partita IVA interroga il servizio VIES della Commissione europea. Le richieste di esenzione e i consensi dei clienti restano registrati, e l'esportazione degli ordini verso il gestionale Danea Easyfatt scrive l'aliquota e la dicitura di esenzione riga per riga. Ho preparato anche le guide d'uso per i colleghi che approvano le richieste.</p>
-</details><nav class="sfoglia" aria-label="Altri lavori"><a class="sfoglia-prec" href="../../lavori/ogni-giorno/" rel="prev"><span class="sfoglia-dir">Lavoro precedente</span><span class="sfoglia-nome"><span class="codice">L4</span> Il lavoro di ogni giorno</span></a><a class="sfoglia-indice" href="../../#lavori">Tutti i lavori</a><a class="sfoglia-succ" href="../../lavori/guide/" rel="next"><span class="sfoglia-dir">Lavoro successivo</span><span class="sfoglia-nome"><span class="codice">L6</span> Guide per colleghi e clienti</span></a></nav>
+</details><nav class="sfoglia" aria-label="Altri lavori"><a class="sfoglia-prec" href="../../lavori/guide/" rel="prev"><span class="sfoglia-dir">Lavoro precedente</span><span class="sfoglia-nome"><span class="codice">L4</span> Guide per colleghi e clienti</span></a><a class="sfoglia-indice" href="../../#lavori">Tutti i lavori</a><a class="sfoglia-succ" href="../../lavori/prezzi-paesi/" rel="next"><span class="sfoglia-dir">Lavoro successivo</span><span class="sfoglia-nome"><span class="codice">L6</span> Prezzi su Amazon in 12 paesi</span></a></nav>
   </main>
   <footer class="piede" id="contatti">
     <div class="piede-dentro">
       <h2 class="piede-titolo">Contatti</h2>
-      <p class="piede-frase">Sarei contento di parlarne in un colloquio.</p>
+      <p class="piede-frase">Sarei contento di parlare di questi lavori in un colloquio.</p>
       <ul class="piede-link" role="list">
         <li><a href="mailto:saveriomoretti94@gmail.com">saveriomoretti94@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn</a></li>
-        <li><a href="https://saverio-moretti.pages.dev">Sito personale</a></li>
+        
       </ul>
       <p class="piede-nota">Pagine aggiornate a dicembre 2026. Gli schemi e i file Excel d'esempio usano dati inventati.</p>
     </div>

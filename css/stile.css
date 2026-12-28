@@ -155,7 +155,8 @@ h1 .codice { font-size: 0.62em; vertical-align: 0.22em; margin-right: 0.15em; }
 /* la didascalia sta sopra il foglio: prima si dice cosa si guarda */
 .foglio > figcaption { margin: 0 0 0.75rem; }
 .foglio-nascoste { font-size: 0.8125rem; color: var(--secondo); margin: 0.4rem 0 0; }
-@media (min-width: 30rem) { .foglio-nascoste .solo-telefono { display: none; } }
+.foglio-nascoste .solo-largo { display: none; }
+@media (min-width: 30rem) { .foglio-nascoste .solo-telefono { display: none; } .foglio-nascoste .solo-largo { display: inline; } }
 @media (min-width: 56rem) { .foglio-nascoste .solo-scorre { display: none; } }
 .foglio-finestra { border: 1px solid var(--filetto-forte); border-radius: 3px; background: var(--carta); overflow: hidden; }
 .foglio-titolo, .foglio-formula, .foglio-schede { margin: 0; display: flex; align-items: center; }
@@ -186,7 +187,7 @@ h1 .codice { font-size: 0.62em; vertical-align: 0.22em; margin-right: 0.15em; }
 .foglio figcaption { font-size: 0.9375rem; color: var(--inchiostro); max-width: var(--colonna); }
 .foglio-azioni { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; max-width: none; }
 .foglio-azioni a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-family: var(--titoli); font-weight: 500; font-size: 1.0625rem; }
-.foglio-peso { font-family: var(--testo); font-size: 0.8125rem; color: var(--secondo); }
+.foglio-peso { font-family: var(--testo); font-size: 0.8125rem; color: var(--secondo); white-space: nowrap; }
 .bottone {
   padding: 0.45rem 1rem; background: var(--accento); color: #fff; text-decoration: none; border-radius: 3px;
   font-weight: 600 !important; min-height: 48px !important;
@@ -362,7 +363,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--fondo); bo
   background: var(--accento); color: #fff; text-decoration: none; border-radius: 3px;
   font-family: var(--titoli); font-weight: 600; font-size: 1.0625rem;
 }
-.scarica span { font-weight: 500; font-size: 0.875rem; opacity: 0.9; }
+.scarica span { font-weight: 500; font-size: 0.875rem; opacity: 0.9; white-space: nowrap; }
 .scarica:hover { background: var(--accento-scuro); color: #fff; }
 .file-lavoro { font-size: 0.875rem; color: var(--secondo); }
 .file-lavoro a { display: inline-flex; align-items: center; min-height: 44px; }

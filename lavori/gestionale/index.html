@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L8 Caricare migliaia di articoli nel gestionale mentre i colleghi ci lavorano · Saverio Moretti</title>
+  <meta name="description" content="Il gestionale accetta i caricamenti di massa solo quando nessuno è collegato. Lo strumento che importa mentre gli altri lavorano e permette di tornare indietro anche di una riga.">
+  <meta name="author" content="Saverio Moretti">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f8fa">
+  <link rel="canonical" href="https://saverio-moretti-dev.github.io/lavori/gestionale/">
+  <meta property="og:title" content="L8 Caricare migliaia di articoli nel gestionale mentre i colleghi ci lavorano · Saverio Moretti">
+  <meta property="og:description" content="Il gestionale accetta i caricamenti di massa solo quando nessuno è collegato. Lo strumento che importa mentre gli altri lavorano e permette di tornare indietro anche di una riga.">
+  <meta property="og:url" content="https://saverio-moretti-dev.github.io/lavori/gestionale/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://saverio-moretti-dev.github.io/img/anteprima.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../caratteri/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../caratteri/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/stile.css">
+</head>
+<body class="pagina ha-linguetta">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="testata-dentro">
+      <a class="firma" href="../../"><span class="firma-nome">Saverio Moretti</span><span class="firma-luogo">Arezzo · lavoro d'ufficio</span></a>
+      <nav class="menu" aria-label="Sezioni">
+        <ul role="list">
+          <li><a href="../../#lavori" aria-current="page">Lavori</a></li>
+          <li><a href="../../file-excel/">File Excel</a></li>
+          <li><a href="../../percorso/">Percorso</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="linguetta" aria-hidden="true"><span><b>L8</b><span class="linguetta-nome"> · Caricamenti nel gestionale</span></span></div>
+  <main id="contenuto" tabindex="-1">
+<header class="scheda-testa"><h1><span class="codice">L8</span> Caricare migliaia di articoli nel gestionale mentre i colleghi ci lavorano</h1><ul class="etichette" aria-label="Utile per"><li>Gestionale</li><li>Anagrafica articoli</li><li>Lavoro con i colleghi</li></ul></header><h2>Il problema</h2>
+<p>Nel gestionale che usiamo l'importazione di massa si può fare solo quando nessuno è collegato, e in azienda siamo almeno 10 a lavorarci da uffici diversi. In più il file deve essere per forza un foglio Excel, e basta un valore sbagliato per far fallire l'importazione senza nessun modo di tornare indietro.</p>
+<h2>Cosa ho fatto</h2>
+<p>Ho costruito, usando l'IA per scrivere il codice, uno strumento che importa mentre gli altri continuano a lavorare. Ogni importazione resta salvata come una versione, così si può riportare indietro anche una riga sola senza perdere quello che è stato cambiato dopo.</p>
+<p>Il gestionale non ha un collegamento ufficiale per altri programmi, quindi lo strumento ci parla attraverso un piccolo programma ponte.</p>
+<h2>Il risultato</h2>
+<p>L'ho provato con 244 test automatici prima di usarlo. Adesso un aggiornamento di massa sul gestionale si può fare in orario di lavoro, senza chiedere ai colleghi di uscire dal programma.</p>
+<h2>Da vedere</h2>
+<figure class="figura">
+<svg class="schema" viewBox="0 0 360 452" role="img" aria-labelledby="d-tit d-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="d-tit">Caricamenti di massa nel gestionale, prima e dopo</title>
+<desc id="d-desc">Prima: per importare un file tutti i colleghi devono uscire dal gestionale, e se un valore è sbagliato l'importazione fallisce senza modo di tornare indietro. Dopo: i colleghi continuano a lavorare, l'importazione passa dal programma ponte e ogni importazione resta salvata come una versione da cui si può riportare indietro anche una riga.</desc>
+<defs><marker id="d-fr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="s-punta"/></marker></defs>
+<text class="s-titoletto" x="0" y="16">Prima</text>
+<g class="s-persone-fuori">
+<rect class="s-persona-spenta" x="0" y="32" width="28" height="28" rx="14"/><rect class="s-persona-spenta" x="36" y="32" width="28" height="28" rx="14"/><rect class="s-persona-spenta" x="72" y="32" width="28" height="28" rx="14"/><rect class="s-persona-spenta" x="108" y="32" width="28" height="28" rx="14"/><rect class="s-persona-spenta" x="144" y="32" width="28" height="28" rx="14"/>
+</g>
+<text class="s-piccolo" x="184" y="44">almeno 10 colleghi</text><text class="s-piccolo" x="184" y="60">devono uscire</text>
+<rect class="s-riquadro" x="0" y="74" width="360" height="34" rx="3"/><text class="s-testo" x="180" y="96" text-anchor="middle">Importazione del file Excel</text>
+<line class="s-linea" x1="180" y1="110" x2="180" y2="130" marker-end="url(#d-fr)"/>
+<rect class="s-riquadro-iva" x="0" y="134" width="360" height="34" rx="3"/><text class="s-testo" x="180" y="156" text-anchor="middle">Un valore sbagliato e non si torna indietro</text>
+<line class="s-divisore" x1="0" y1="190" x2="360" y2="190"/>
+<text class="s-titoletto s-accento-testo" x="0" y="222">Dopo</text>
+<g>
+<rect class="s-persona" x="0" y="238" width="28" height="28" rx="14"/><rect class="s-persona" x="36" y="238" width="28" height="28" rx="14"/><rect class="s-persona" x="72" y="238" width="28" height="28" rx="14"/><rect class="s-persona" x="108" y="238" width="28" height="28" rx="14"/><rect class="s-persona" x="144" y="238" width="28" height="28" rx="14"/>
+</g>
+<text class="s-piccolo" x="184" y="250">i colleghi continuano</text><text class="s-piccolo" x="184" y="266">a lavorare</text>
+<rect class="s-riquadro-accento" x="0" y="280" width="360" height="34" rx="3"/><text class="s-testo s-forte" x="180" y="302" text-anchor="middle">Importazione attraverso il programma ponte</text>
+<line class="s-linea" x1="180" y1="316" x2="180" y2="336" marker-end="url(#d-fr)"/>
+<rect class="s-riquadro" x="0" y="340" width="112" height="40" rx="3"/><text class="s-testo" x="56" y="365" text-anchor="middle">Versione 12</text>
+<rect class="s-riquadro" x="124" y="340" width="112" height="40" rx="3"/><text class="s-testo" x="180" y="365" text-anchor="middle">Versione 13</text>
+<rect class="s-riquadro-accento" x="248" y="340" width="112" height="40" rx="3"/><text class="s-testo s-forte" x="304" y="365" text-anchor="middle">Versione 14</text>
+<text class="s-piccolo" x="0" y="408">Ogni importazione resta salvata: anche una riga sola</text>
+<text class="s-piccolo" x="0" y="426">si può riportare indietro, senza perdere le modifiche</text>
+<text class="s-piccolo" x="0" y="444">fatte dopo.</text>
+</svg>
+<figcaption>Prima e dopo. Prima per caricare un file tutti dovevano uscire dal gestionale e un errore non si poteva annullare. Adesso ognuno continua a lavorare e ogni importazione resta salvata come una versione.</figcaption>
+</figure>
+
+<figure class="figura">
+<div class="anteprima" role="group" aria-label="Ricostruzione di un'importazione salvata come versione">
+<p class="anteprima-testa"><span>Versione 14 · listino-aprile.xlsx</span><span class="cifre">3 righe cambiate</span></p>
+<div class="scorre" tabindex="0" role="region" aria-label="Tabella della versione, scorre in orizzontale">
+<table>
+<thead><tr><th scope="col">Articolo</th><th scope="col">Campo</th><th scope="col">Prima</th><th scope="col">Dopo</th></tr></thead>
+<tbody>
+<tr><td class="cifre">ES-NRD-BL-8-256</td><td>Quantità</td><td class="num">12</td><td class="num">18</td></tr>
+<tr><td class="cifre">ES-NRD-BL-8-256-A</td><td>Descrizione</td><td>NORDO X5 256GB BLU</td><td>NORDO X5 8GB 256GB BLU</td></tr>
+<tr><td class="cifre">ES-NRD-VE-6-128</td><td>Quantità</td><td class="num">0</td><td class="num">5</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<figcaption>Ricostruzione con dati inventati, non presa dal programma vero. Ogni importazione resta salvata così, con il valore di prima e quello nuovo, e anche una riga sola si può riportare indietro.</figcaption>
+</figure>
+
+<details class="dettagli">
+<summary>Dettagli tecnici</summary>
+<p>Il gestionale è Danea Easyfatt, che salva i dati in un database Firebird e non offre un'interfaccia per altri programmi. Il ponte è scritto in Python e legge e scrive direttamente sul database. Ogni importazione salva lo stato di prima di ogni articolo che tocca, e il ripristino rimette quei valori solo dove nessuno li ha cambiati dopo.</p>
+</details><nav class="sfoglia" aria-label="Altri lavori"><a class="sfoglia-prec" href="../../lavori/rapporto-direzione/" rel="prev"><span class="sfoglia-dir">Lavoro precedente</span><span class="sfoglia-nome"><span class="codice">L7</span> Il rapporto per la direzione</span></a><a class="sfoglia-indice" href="../../#lavori">Tutti i lavori</a><a class="sfoglia-succ" href="../../altri-lavori/"><span class="sfoglia-dir">Poi</span><span class="sfoglia-nome">Altri lavori, in breve</span></a></nav>
+  </main>
+  <footer class="piede" id="contatti">
+    <div class="piede-dentro">
+      <h2 class="piede-titolo">Contatti</h2>
+      <p class="piede-frase">Sarei contento di parlarne in un colloquio.</p>
+      <ul class="piede-link" role="list">
+        <li><a href="mailto:saveriomoretti94@gmail.com">saveriomoretti94@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn</a></li>
+        <li><a href="https://saverio-moretti.pages.dev">Sito personale</a></li>
+      </ul>
+      <p class="piede-nota">Pagine aggiornate a dicembre 2026. Gli schemi e i file Excel d'esempio usano dati inventati.</p>
+    </div>
+  </footer>
+  <script>addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 Il catalogo, da 10.000 a oltre 130.000 prodotti · Saverio Moretti</title>
+  <meta name="description" content="Come aggiungo al catalogo una marca intera, con centinaia di varianti, codici costruiti con una regola fissa e titoli entro i 79 caratteri del gestionale.">
+  <meta name="author" content="Saverio Moretti">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f8fa">
+  <link rel="canonical" href="https://saverio-moretti-dev.github.io/lavori/catalogo/">
+  <meta property="og:title" content="L1 Il catalogo, da 10.000 a oltre 130.000 prodotti · Saverio Moretti">
+  <meta property="og:description" content="Come aggiungo al catalogo una marca intera, con centinaia di varianti, codici costruiti con una regola fissa e titoli entro i 79 caratteri del gestionale.">
+  <meta property="og:url" content="https://saverio-moretti-dev.github.io/lavori/catalogo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://saverio-moretti-dev.github.io/img/anteprima.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../caratteri/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../caratteri/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/stile.css">
+</head>
+<body class="pagina ha-linguetta">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="testata-dentro">
+      <a class="firma" href="../../"><span class="firma-nome">Saverio Moretti</span><span class="firma-luogo">Arezzo · lavoro d'ufficio</span></a>
+      <nav class="menu" aria-label="Sezioni">
+        <ul role="list">
+          <li><a href="../../#lavori" aria-current="page">Lavori</a></li>
+          <li><a href="../../file-excel/">File Excel</a></li>
+          <li><a href="../../percorso/">Percorso</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="linguetta" aria-hidden="true"><span><b>L1</b><span class="linguetta-nome"> · Il catalogo</span></span></div>
+  <main id="contenuto" tabindex="-1">
+<header class="scheda-testa"><h1><span class="codice">L1</span> Il catalogo, da 10.000 a oltre 130.000 prodotti, una marca alla volta</h1><ul class="etichette" aria-label="Utile per"><li>Cataloghi</li><li>Anagrafica articoli</li><li>Excel</li><li>Gestionale</li></ul></header><h2>Il problema</h2>
+<p>Ogni marca nuova che entra in catalogo porta con sé centinaia di varianti, perché lo stesso telefono esiste in più memorie, in più colori e in quattro condizioni (nuovo e ricondizionato di grado A, B e C). Ognuna va creata nel gestionale e sul sito con codice, titolo e descrizione. Fatto a mano, un prodotto alla volta, è un lavoro lunghissimo, e basta un codice scritto in modo diverso per ritrovarsi con un doppione.</p>
+<h2>Cosa ho fatto</h2>
+<p>Ho messo a punto un metodo che si ripete uguale per ogni marca. Parto dall'elenco completo dei modelli sul sito del produttore, costruisco i codici con una regola fissa e confronto tutto con quello che c'è già nel gestionale e sul sito, così carico solo quello che manca.</p>
+<p>Il lavoro vero si fa in un file Excel di nove fogli (modelli, sigle, colori, condizioni e i file pronti per il gestionale e per il sito). Il gestionale accetta titoli di al massimo 79 caratteri, quindi ho costruito una formula con CERCA.X e LET che compone il titolo aggiungendo i dati in ordine di importanza finché c'è posto. Le formule le costruisco io, e mentre lavoro con il file aperto uso l'IA per le modifiche ripetitive sul foglio.</p>
+<h2>Il risultato</h2>
+<p>Il catalogo dell'azienda è passato da circa 10.000 prodotti nel 2024 a oltre 130.000 oggi, anche perché adesso carichiamo i cataloghi interi dei fornitori. Per una sola marca ho preparato in un unico foglio 460 righe pronte con il prezzo e altre 1.801 in attesa del prezzo, in tutto più di 2.200 righe preparate.</p>
+<h2>Da vedere</h2>
+<figure class="figura">
+<svg class="schema" viewBox="0 0 360 470" role="img" aria-labelledby="c-tit c-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="c-tit">Il catalogo di una marca, prima e dopo</title>
+<desc id="c-desc">Prima: ogni prodotto si crea a mano, uno alla volta, prima nel gestionale e poi sul sito. Dopo: dall'elenco del produttore un solo foglio Excel prepara varianti, codici e titoli, li confronta con quello che esiste già e produce un file per il gestionale e uno per il sito.</desc>
+<defs><marker id="c-fr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" class="s-punta"/></marker></defs>
+<text class="s-titoletto" x="0" y="16">Prima</text>
+<g class="s-riga-prima">
+<rect class="s-riquadro" x="0" y="28" width="96" height="34" rx="3"/><text class="s-testo" x="48" y="50" text-anchor="middle">Prodotto 1</text>
+<line class="s-linea" x1="98" y1="45" x2="128" y2="45" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="132" y="28" width="104" height="34" rx="3"/><text class="s-testo" x="184" y="50" text-anchor="middle">Gestionale</text>
+<line class="s-linea" x1="238" y1="45" x2="260" y2="45" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="264" y="28" width="96" height="34" rx="3"/><text class="s-testo" x="312" y="50" text-anchor="middle">Sito</text>
+</g>
+<g class="s-riga-prima">
+<rect class="s-riquadro" x="0" y="72" width="96" height="34" rx="3"/><text class="s-testo" x="48" y="94" text-anchor="middle">Prodotto 2</text>
+<line class="s-linea" x1="98" y1="89" x2="128" y2="89" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="132" y="72" width="104" height="34" rx="3"/><text class="s-testo" x="184" y="94" text-anchor="middle">Gestionale</text>
+<line class="s-linea" x1="238" y1="89" x2="260" y2="89" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="264" y="72" width="96" height="34" rx="3"/><text class="s-testo" x="312" y="94" text-anchor="middle">Sito</text>
+</g>
+<text class="s-piccolo" x="0" y="128">e così via, a mano, per centinaia di varianti</text>
+<line class="s-divisore" x1="0" y1="150" x2="360" y2="150"/>
+<text class="s-titoletto s-accento-testo" x="0" y="182">Dopo</text>
+<rect class="s-riquadro" x="0" y="194" width="360" height="34" rx="3"/><text class="s-testo" x="180" y="216" text-anchor="middle">Elenco completo dal sito del produttore</text>
+<line class="s-linea" x1="180" y1="230" x2="180" y2="250" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro-accento" x="0" y="254" width="360" height="56" rx="3"/><text class="s-testo s-forte" x="180" y="277" text-anchor="middle">Un foglio Excel</text><text class="s-piccolo" x="180" y="297" text-anchor="middle">varianti, codici, titoli entro 79 caratteri</text>
+<line class="s-linea" x1="180" y1="312" x2="180" y2="332" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="0" y="336" width="360" height="34" rx="3"/><text class="s-testo" x="180" y="358" text-anchor="middle">Confronto con quello che esiste già</text>
+<line class="s-linea" x1="120" y1="372" x2="90" y2="402" marker-end="url(#c-fr)"/>
+<line class="s-linea" x1="240" y1="372" x2="270" y2="402" marker-end="url(#c-fr)"/>
+<rect class="s-riquadro" x="0" y="406" width="170" height="50" rx="3"/><text class="s-testo" x="85" y="428" text-anchor="middle">File per</text><text class="s-testo" x="85" y="446" text-anchor="middle">il gestionale</text>
+<rect class="s-riquadro" x="190" y="406" width="170" height="50" rx="3"/><text class="s-testo" x="275" y="428" text-anchor="middle">File per</text><text class="s-testo" x="275" y="446" text-anchor="middle">il sito</text>
+</svg>
+<figcaption>Prima e dopo. In alto ogni prodotto si crea a mano, uno alla volta, nel gestionale e poi sul sito. In basso un solo foglio prepara tutte le varianti, le confronta con quello che esiste già e produce i due file da caricare.</figcaption>
+</figure>
+
+<div class="procedura">
+<h3>Come aggiungo il catalogo di una marca</h3>
+<ol>
+<li>Prendo l'elenco completo dei modelli dal sito del produttore.</li>
+<li>Per ogni modello creo le varianti di memoria e colore, ognuna nelle quattro condizioni.</li>
+<li>Costruisco il codice di ogni variante con una regola fissa, uguale per tutte le marche.</li>
+<li>Confronto le varianti con il gestionale e con il sito, per modello, memoria, colore e condizione, e tengo solo quelle che mancano.</li>
+<li>Compongo titolo e descrizione con le formule, e il titolo resta sempre entro i 79 caratteri.</li>
+<li>Compilo i campi fissi (categoria, aliquota IVA, unità di misura) e preparo i file per il gestionale e per il sito.</li>
+<li>Carico nel gestionale solo dopo un ultimo controllo, e i file molto lunghi li divido in più parti.</li>
+</ol>
+</div>
+<p>Il primo <a href="../../file-excel/#catalogo">file Excel d'esempio</a> rifà questo foglio in piccolo, con una marca inventata, e contiene la formula del titolo.</p>
+<details class="dettagli">
+<summary>Dettagli tecnici</summary>
+<p>Il codice di ogni variante segue lo schema <code>MARCA-SIGLA-COLORE-RAM-MEMORIA</code>, più <code>-A</code>, <code>-B</code> o <code>-C</code> per i ricondizionati, e si costruisce con CERCA.X sulle tabelle delle sigle. Il confronto con i prodotti già presenti si fa sul gestionale Danea Easyfatt, che per l'azienda è la fonte dei dati, e poi sul sito (PrestaShop). I codici a barre (EAN) e i codici Amazon (ASIN) si abbinano allo stesso articolo.</p>
+<p>La formula vera del titolo è una sola cella di circa 1.400 caratteri, con LET e CERCA.X su più fogli. Nel file d'esempio è più corta, con gli stessi passaggi.</p>
+</details><nav class="sfoglia" aria-label="Altri lavori"><span class="sfoglia-vuoto"></span><a class="sfoglia-indice" href="../../#lavori">Tutti i lavori</a><a class="sfoglia-succ" href="../../lavori/controllo-dati/" rel="next"><span class="sfoglia-dir">Lavoro successivo</span><span class="sfoglia-nome"><span class="codice">L2</span> Controllo dei dati</span></a></nav>
+  </main>
+  <footer class="piede" id="contatti">
+    <div class="piede-dentro">
+      <h2 class="piede-titolo">Contatti</h2>
+      <p class="piede-frase">Sarei contento di parlarne in un colloquio.</p>
+      <ul class="piede-link" role="list">
+        <li><a href="mailto:saveriomoretti94@gmail.com">saveriomoretti94@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/saverio-moretti-547245309">LinkedIn</a></li>
+        <li><a href="https://saverio-moretti.pages.dev">Sito personale</a></li>
+      </ul>
+      <p class="piede-nota">Pagine aggiornate a dicembre 2026. Gli schemi e i file Excel d'esempio usano dati inventati.</p>
+    </div>
+  </footer>
+  <script>addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})</script>
+</body>
+</html>

@@ -40,13 +40,13 @@
 <h1>File Excel d'esempio</h1>
 <p class="ruolo">Ho preparato tre file che rifanno in piccolo il mio lavoro sul catalogo, sul listino e sui prezzi per paese.</p>
 
-<p>I fogli di lavoro veri contengono codici, prezzi e fornitori dell'azienda, quindi non li posso mostrare. Questi li ho preparati apposta con l'aiuto dell'IA, come gli strumenti degli altri lavori, con una marca inventata («Nordo») e codici che iniziano con ES-. Le formule sono costruite come quelle che uso ogni giorno, con CERCA.X, LET e le tabelle di Excel, e qui sotto le spiego pezzo per pezzo. I dati invece sono inventati. Servono Excel 2021 o Microsoft 365, e in ogni file il primo foglio spiega cosa contiene e quali celle si possono cambiare.</p>
+<p>I fogli di lavoro veri contengono codici, prezzi e fornitori dell'azienda, quindi non li posso mostrare. Questi li ho preparati apposta con l'aiuto dell'IA, come gli strumenti degli altri lavori, con una marca inventata («Nordo») e codici che iniziano con ES-. Le formule sono costruite come quelle che uso ogni giorno, con CERCA.X, LET e le tabelle di Excel, e qui sotto le spiego pezzo per pezzo. I dati invece sono inventati. Servono Excel 2021 o Microsoft 365 (li ho provati anche con Numbers del Mac), e in ogni file il primo foglio spiega cosa contiene e quali celle si possono cambiare.</p>
 <section aria-labelledby="t-catalogo" class="file-excel" id="catalogo">
 <h2 id="t-catalogo">Catalogo e titoli</h2>
-<p class="file-dati"><a class="scarica" href="../excel/catalogo-e-titoli-esempio.xlsx" download>File da scaricare: Catalogo e titoli <span>Excel, 20 KB</span></a> <span class="file-lavoro">serve al lavoro <a href="../lavori/catalogo/">L1 Il catalogo</a></span></p>
+<p class="file-dati"><a class="scarica" href="../excel/catalogo-e-titoli-esempio.xlsx" download>File da scaricare: Catalogo e titoli <span>Excel, 22 KB</span></a> <span class="file-lavoro">serve al lavoro <a href="../lavori/catalogo/">L1 Il catalogo</a></span></p>
 <p>Sette modelli di telefono inventati diventano 40 varianti, ognuna con il suo codice, il suo titolo per il gestionale e un controllo che dice se esiste già. I fogli sono Modelli, Colori, Condizioni, Varianti e Gestionale.</p>
 <div class="formula">
-<p class="formula-nome">La formula del titolo, foglio Varianti</p>
+<p class="formula-nome">La formula del titolo in una cella sola, come la scrivo in Excel 365</p>
 <pre tabindex="0"><code>=LET(modello;[@Modello];
  grado;SE([@Condizione]=&quot;NUOVO&quot;;&quot;&quot;;&quot; | GRADO &quot;&amp;[@Condizione]);
  limite;79-LUNGHEZZA(grado);
@@ -64,7 +64,7 @@
  passo4&amp;grado)
 </code></pre><span class="formula-scorre" aria-hidden="true">La formula continua a destra.</span>
 </div>
-<p>Con LET do un nome a ogni pezzo del titolo, così la formula si legge quasi come una frase. Con CERCA.X prendo dal foglio Modelli il nome commerciale, lo schermo, la doppia SIM e la batteria del telefono. Se il telefono è ricondizionato tengo subito da parte lo spazio per « | GRADO A», così il limite di 79 caratteri vale anche con il grado.</p>
+<p>Con LET do un nome a ogni pezzo del titolo, così la formula si legge quasi come una frase. Nel file da scaricare gli stessi passaggi stanno invece in colonne affiancate, da Pezzo grado a Passo 4 batteria, perché Numbers la formula in una cella sola la calcola male. Il risultato è lo stesso e si vede dove un pezzo resta fuori. Con CERCA.X prendo dal foglio Modelli il nome commerciale, lo schermo, la doppia SIM e la batteria del telefono. Se il telefono è ricondizionato tengo subito da parte lo spazio per « | GRADO A», così il limite di 79 caratteri vale anche con il grado.</p>
 <p>Parto da nome, memoria, colore e SMARTPHONE, poi provo ad aggiungere un pezzo alla volta e lo tengo solo se il titolo resta entro il limite. Alla fine attacco il grado e ottengo un titolo pronto per il gestionale. Nel file il taglio si vede bene sui modelli con il nome più lungo, dove la batteria resta fuori. Se già il titolo di partenza supera i 79 caratteri la formula non lo accorcia, ma la colonna della lunghezza diventa rossa e lo sistemo a mano.</p>
 </section>
 <section aria-labelledby="t-controllo" class="file-excel" id="controllo">

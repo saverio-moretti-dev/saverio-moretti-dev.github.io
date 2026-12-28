@@ -276,6 +276,27 @@ td.num, th.num { text-align: right; }
 .tabella-compiti td:first-child { font-weight: 600; }
 @media (min-width: 30rem) { .tabella-compiti td:first-child { white-space: nowrap; } }
 
+/* Strumenti e metodo: sul telefono ogni strumento è una scheda con le etichette, da 48rem torna tabella */
+.tabella-strumenti { max-width: 56rem; margin: 1rem 0 1.25rem; }
+.tabella-strumenti thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tabella-strumenti tr { display: grid; grid-template-columns: 1fr; gap: 0.2rem; border-bottom: 1px solid var(--filetto); padding: 0.75rem 0; }
+.tabella-strumenti td { border: 0; padding: 0; }
+.tabella-strumenti td:first-child { font-family: var(--titoli); font-weight: 600; font-size: 1.0625rem; }
+.tabella-strumenti td[data-etichetta]::before { content: attr(data-etichetta) ": "; font-weight: 600; color: var(--secondo); }
+@media (min-width: 48rem) {
+  .tabella-strumenti thead { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .tabella-strumenti tr { display: table-row; padding: 0; }
+  .tabella-strumenti td { border-bottom: 1px solid var(--filetto); padding: 0.6rem 1rem 0.6rem 0; }
+  .tabella-strumenti td:first-child { width: 30%; font-size: inherit; }
+  .tabella-strumenti td:nth-child(2) { width: 28%; }
+  .tabella-strumenti td[data-etichetta]::before { content: none; }
+}
+.metodo { list-style: none; counter-reset: passo; padding: 0; margin: 1rem 0 1.25rem; max-width: var(--colonna); }
+.metodo li { counter-increment: passo; display: grid; grid-template-columns: 2rem 1fr; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--filetto); }
+.metodo li:last-child { border-bottom: 1px solid var(--filetto); }
+.metodo li::before { content: counter(passo); font-family: var(--titoli); font-weight: 600; color: var(--accento); font-variant-numeric: tabular-nums; }
+.metodo b { font-family: var(--titoli); font-weight: 600; }
+
 /* ---------- Pagina di un lavoro ---------- */
 .scheda-testa { border-bottom: 1px solid var(--inchiostro); padding-bottom: 1rem; margin-bottom: 0.5rem; max-width: 52rem; }
 .scheda-testa h1 { max-width: 30ch; }
